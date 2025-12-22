@@ -14,6 +14,18 @@ Welcome to the textos wiki!
   - krypton
   - natas
 - [usando rosebud AI](https://github.com/seupaulao/textos/wiki/rosebud%E2%80%90ai%E2%80%90intro)
-- [revisão pandas](https://github.com/seupaulao/textos/wiki/pandas%E2%80%90revisao)
+- Ciência de Dados
+  - [revisão pandas](https://github.com/seupaulao/textos/wiki/pandas%E2%80%90revisao)
+  - [Curso de R](https://github.com/seupaulao/textos/wiki/R_curso)
 - [NMAP Receitas](https://github.com/seupaulao/textos/wiki/nmap_receitas)
 - [AWS Cloud Practioner](https://github.com/seupaulao/textos/wiki/aws%E2%80%90cloud%E2%80%90practioner)
+- [docker](https://github.com/seupaulao/textos/wiki/docker)
+- [Emacs KEYS](https://github.com/seupaulao/textos/wiki/keys_emacs)
+- Algoritmos
+  - [Análise](https://github.com/seupaulao/textos/wiki/analise_algoritmos)
+  - [Estrutura de Dados](https://github.com/seupaulao/textos/wiki/teoria_DSA)
+  - [Teoria dos Grafos](https://github.com/seupaulao/textos/wiki/teoria_grafos)
+  - [Ordenação](https://github.com/seupaulao/textos/wiki/ordenacao)
+
+
+
