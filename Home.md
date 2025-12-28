@@ -1,6 +1,7 @@
 Welcome to the textos wiki!
 
 - [Redes Básico](https://github.com/seupaulao/textos/wiki/Redes-B%C3%A1sico)
+- [GDB](https://github.com/seupaulao/textos/wiki/Debugando-com-GDB)
 - one liners
   - [sed](https://github.com/seupaulao/textos/wiki/sed%E2%80%90one%E2%80%90liners)
   - [awk](https://github.com/seupaulao/textos/wiki/awk%E2%80%90one%E2%80%90liners)
