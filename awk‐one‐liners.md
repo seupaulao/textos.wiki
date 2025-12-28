@@ -4,19 +4,29 @@ I love perl and I use it for most scripts but nothing beats awk on the commandli
 Print selected fields (at a fixed position)
 
 ### Split up the lines of the file file.txt with ":" (colon) separated fields and print the second field ($2) of each line:
- awk  -F":" '{print $2}' file.txt
+ ```
+awk  -F":" '{print $2}' file.txt
+```
 
 ### Same as above but print only output if the second field ($2) exists and is not empty:
+```
  awk  -F":" '{if ($2)print $2}' file.txt
+```
 
 ### Print selected fields from each line separated by a dash:
+```
  awk -F: '{ print $1 "-" $4 "-" $6 }' file.txt
+```
 
 ### Print the last field in each line:
+```
  awk -F: '{ print $NF }' file.txt
+```
 
 ### Print every line and delete the second field:
+```
  awk '{ $2 = ""; print }' file.txt
+```
 
 ### Good to know:
 
@@ -29,84 +39,125 @@ FNR line number (just for that file)
 Print selected fields (at a variable position)
 Sometimes you have delimiter separated fields but the number of fields changes. You want to print a certain field based on the content of a previous field. The linux command "ip route get DstIP" can be used to show the computers own source IP that it uses to go to a certain destination. This printout may take different forms but we are looking for the IP address after the word "src":
 
+```
 $ ip route get 1.1.1.1
 1.1.1.1 via 10.8.0.2 dev wls1  src 10.8.0.3 
     cache 
+```
 
 The printout could also look like this:
 
+```
 $ ip route get 1.1.1.1
 
 1.1.1.1 dev wls1  src 10.8.0.3
     cache
+```
 
 ### Print the content of a field after the field that contains the string "src":
 
+```
  ip route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++){if($i=="src") print $(i+1)}}'
+```
 
 This will always print the computers "own IP" used for the communication with the public IP 1.1.1.1 (it will return 10.8.0.3 for the above examples).
 
 ### Print matching lines
 
 ### Print field number two ($2) only on lines matching "some regexp" (fiel separator is ":"):
+```
  awk  -F":" '/some regexp/{print $2}' file.txt
+```
 
 ### Print lines matching "regexp a" and lines matching "regexp b" but the later ones are printed without newline (note the printf):
+```
  awk  '/regexp a/{print};/regexp b/{printf $0}' file.txt
+```
 
 Print field number two ($2) only on lines not matching "some regexp" (fiel separator is ":"):
+```
  awk  -F":" '!/some regexp/{print $2}' file.txt
+```
+
 or
+
+```
  awk  -F":" '/some regexp/{next;}{print $2}' file.txt 
+```
 
 ### Print field number two ($2) only on lines matching "some regexp" otherwise print field number three ($3) (fiel separator is ":"):
 
+```
  awk  -F":" '/some regexp/{print $2;next}{print $3}' file.txt
+```
 
 The "next" command causes awk to continue with the next line and execute "{print $3}" only for non matching lines. This is like
 /regexp/{...if..regexp..matches...;next}{...else...}
 
 ### Print lines where field number two matches regexp (apply regexp only to field 2, not the whole line):
+```
  awk '$2 ~ /regexp/{print;}' file.txt
+```
 
 Here is an example parsing the linux "ps aux" command. It has in the eighth column the process state. To print all processes that are in running or runnable state you would look for the letter "R" in that 8-th column. You want as well to print line 1 of the ps command printout since it contains the column header:
+```
  ps aux | awk '$8 ~ /R/{print;}NR==1{print}'
+```
 
 ### Print the next two (i=2) lines after the line matching regexp:
+```
  awk '/regexp/{i=2;next;}{if(i){i--; print;}}' file.txt
+```
 
 ### Print the line and the next two (i=2) lines after the line matching regexp (this command is the same as: grep -A 2 regexp):
+```
  awk '/regexp/{i=2+1;}{if(i){i--; print;}}' file.txt
+```
 
 ### Print the line matching regexp and 12 following lines. Print also any line matching regexp2:
+```
  awk '/regexp/{i=12+1}{if(i){i--; print;}}/regexp2/{print}' file.txt
+```
 
 ### AWK ranges: Print the lines from a file starting at the line matching "start" until the line matching "stop":
+```
  awk '/start/,/stop/' file.txt
+```
 
 Note: make sure that the stop pattern does not match the start line otherwise only that line will be printed.
 
 ### AWK ranges: Print the lines starting at the line matching "start" until the end of the file:
+```
  awk '/start/,0' file.txt
+```
+
 Note: make sure that the stop pattern does not match the start line otherwise only that line will be printed.
 
 Sometimes you have a terminal log and it contains "prompt# command" with printouts of "command" in-between. You can't use: awk '/command/,/prompt/' log.txt
 to print everything from command to the next prompt because the line where the command is has also a prompt. To solve this we can use a state variable and the "next" statement to skip the processing of other statements once we found "command". This will print everything from "prompt.*ls" and stop printing at the next prompt:
 
+```
  awk '/prompt.*ls/{s=1;print;next};/prompt/{s=0};s==1{print}' log.txt
+```
 
 Change "prompt" to whatever string appears in your terminal prompt, e.g the hostname.
 
 If you want to include the last prompt where to stop printing then try this:
+```
  awk '/prompt.*ls/{s=1;print;next};s==0{next};{print};/prompt/{s=0};' log.txt
+```
 
 Change "prompt" to whatever string appears in your terminal prompt, e.g the hostname.
 
 Print fields 1 and 2 from all lines not matching regexp:
+```
  awk '!/regexp/{print $1 " " $2 }' file.txt
+```
 
 Print fields 1 and 2 from lines matching regexp1 and not matching regexp2:
+```
  awk '/regexp1/&&!/regexp2/{print $1 " " $2 }' file.txt
+```
 
 
 Regexp syntax:
@@ -127,7 +178,9 @@ r? matches zero or one r's.
 
 In languages like Perl you can use the grouping feature to extract a substring from the matching string. Normal AWK can not use a grouping to chapture a string. However gawk has the match function which can be used for that. The string matched by the first bracket will be in arr[1].
 Print the content of the part of the matching regexp that is enclosed by the round brackets:
+```
   gawk 'match($0, /length:([0-9]+) cm/,arr){ print arr[1]}' file.txt
+```
 
 If file.txt looks as shown below then the above command would print 12:
 width:3 cm
@@ -136,48 +189,83 @@ height:14 cm
 
 Insert a string after the matching line
 This inserts a new line after the matching line:
+```
 awk '/regexp/{print $0; print "text inserted after matching line";next}{print}' file.txt
 $0 is the line where the search pattern "regexp" matches without the newline at the end. The awk print command prints the string and appends a new line.
+```
 
 This appends a string to the matching line:
+```
 awk '/regexp/{print $0 "text appended at end of the matching line";next}{print}' file.txt
+```
+
 If matching "do A" else "do B" (if .. then .. else in awk)
+```
 awk '/regexp/{A-here;next}{B-here}' file.txt
+```
+
 Example:
+```
 awk '/regexp/{gsub(/string/,"replacement");print $1;next}{print;}' file.txt
+```
+
 The example would print lines that do not match unchanged (action B is just "print;") while on lines that match /regexp/ it would replace /string/ by replacement and print the first element ($1).
+
 If matching "A do..." OR if matching "B do.." (if .. then, if .. then, ...., in awk)
+```
 awk '/regexpA/{A-do-here;}/regexpB/{B-do-here}' file.txt
+```
+
 Example:
+```
 awk '/house/{print $1;}/cat/{print;}' file.txt
+```
 
 Replacement for some common unix commands (useful in a non unix environment)
 Count lines (wc -l):
+```
  awk 'END{print NR}'
+```
 
 Search for matching lines (egrep regexp):
+```
  awk '/regexp/'
+```
 
 Print non matching lines (egrep -v regexp):
+```
  awk '!/regexp/'
+```
 
 Print matching lines with numbers (egrep -n regexp):
+```
  awk '/regexp/{print FNR,$0}'
+```
 
 Print matching lines and ignore case (egrep -i regexp):
+```
  awk 'BEGIN {IGNORECASE=1};/regexp/'
+```
 
 Number lines (cat -n):
+```
  awk '{print FNR "\t" $0}'
+```
 
 Remove duplicate consecutive lines (uniq):
+```
  awk 'a !~ $0{print}; {a=$0}'
+```
 
 Print first 5 lines of file (head -5):
+```
  awk 'NR < 6'
+```
 
 Print everything after the first 2 lines (do not print first 2 lines):
+```
  awk 'NR > 2'
+```
 
 Number non empty lines
 
