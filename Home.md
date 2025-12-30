@@ -32,5 +32,6 @@ Welcome to the textos wiki!
 - Música
   - [Salmo dos salmos](https://github.com/seupaulao/textos/wiki/Musica-Salmo-dos-salmos)
 - [Microcontroladores](https://github.com/seupaulao/textos/wiki/Microcontroladores)
-- 
+- [Redis Básico](https://github.com/seupaulao/textos/wiki/Redis-Basico)
+- [Treino Lambda Java](https://github.com/seupaulao/textos/wiki/Treino-Lambda-%E2%80%90-diversos-sites)
 
