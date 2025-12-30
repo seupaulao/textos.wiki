@@ -12,8 +12,8 @@ Welcome to the textos wiki!
 - [básico qemu](https://github.com/seupaulao/textos/wiki/qemu%E2%80%90basico)
 - overthewire
   - [bandit](https://github.com/seupaulao/textos/wiki/bandit_overthewire_solutions)
-  - krypton
-  - natas
+  - [krypton](https://github.com/seupaulao/textos/wiki/overthewire-%E2%80%90-krpyton)
+  - [natas](https://github.com/seupaulao/textos/wiki/Natas)
 - [usando rosebud AI](https://github.com/seupaulao/textos/wiki/rosebud%E2%80%90ai%E2%80%90intro)
 - Ciência de Dados
   - [revisão pandas](https://github.com/seupaulao/textos/wiki/pandas%E2%80%90revisao)
@@ -27,6 +27,10 @@ Welcome to the textos wiki!
   - [Estrutura de Dados](https://github.com/seupaulao/textos/wiki/teoria_DSA)
   - [Teoria dos Grafos](https://github.com/seupaulao/textos/wiki/teoria_grafos)
   - [Ordenação](https://github.com/seupaulao/textos/wiki/ordenacao)
-
-
+- [Elastic com kibana](https://github.com/seupaulao/textos/wiki/Elastic-com-kibana)
+- [Matemática Financeira](https://github.com/seupaulao/textos/wiki/Matematica-Financeira)
+- Música
+  - [Salmo dos salmos](https://github.com/seupaulao/textos/wiki/Musica-Salmo-dos-salmos)
+- [Microcontroladores](https://github.com/seupaulao/textos/wiki/Microcontroladores)
+- 
 
