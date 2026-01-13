@@ -77,14 +77,16 @@ Tab                     Indent line.
 C-j                     New line and indent, equivalent to enter followed by tab.
 M-/	                Hippie expand; cycles through possible expansions of the text before point.
 M-\	                Delete all spaces and tabs around point. (I use this one a lot.)
-C-h k key-binding	Describe the function bound to the key binding. To get this to work, you actually perform the key sequence after typing C-h k.
+C-h k key-binding	Describe the function bound to the key binding. 
+                        To get this to work, you actually perform the key sequence after typing C-h k.
 C-h f	                Describe function.
 ```
 
 Janelas e Frames
 
 ```
-C-x o           Switch cursor to another window. Try this now to switch between your Clojure file and the REPL.
+C-x o           Switch cursor to another window. 
+                Try this now to switch between your Clojure file and the REPL.
 C-x 1           Delete all other windows, leaving only the current window in the frame. 
                 This doesn’t close your buffers, and it won’t cause you to lose any work.
 C-x 2           Split frame above and below.
