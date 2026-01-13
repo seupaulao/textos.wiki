@@ -34,5 +34,5 @@ Welcome to the textos wiki!
 - [Microcontroladores](https://github.com/seupaulao/textos/wiki/Microcontroladores)
 - [Redis Básico](https://github.com/seupaulao/textos/wiki/Redis-Basico)
 - [Treino Lambda Java](https://github.com/seupaulao/textos/wiki/Treino-Lambda-%E2%80%90-diversos-sites)
-- [Básico Phase](https://github.com/seupaulao/textos/wiki/B%C3%A1sico-Phaser-%E2%80%90-Javascript)
+- [Básico Phaser](https://github.com/seupaulao/textos/wiki/B%C3%A1sico-Phaser-%E2%80%90-Javascript)
 
