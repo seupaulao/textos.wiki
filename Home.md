@@ -35,4 +35,5 @@ Welcome to the textos wiki!
 - [Redis Básico](https://github.com/seupaulao/textos/wiki/Redis-Basico)
 - [Treino Lambda Java](https://github.com/seupaulao/textos/wiki/Treino-Lambda-%E2%80%90-diversos-sites)
 - [Básico Phaser](https://github.com/seupaulao/textos/wiki/B%C3%A1sico-Phaser-%E2%80%90-Javascript)
+- [Valkey](https://github.com/seupaulao/textos/wiki/Iniciando-com-valkey)
 
