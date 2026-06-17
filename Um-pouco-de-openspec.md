@@ -35,6 +35,7 @@ com `openspec config profile` e, em seguida, `openspec update`.
 
 após o comando `openspec init`:
 
+```
 openspec/
 ├── specs/              # Source of truth (your system's behavior)
 │   └── <domain>/
@@ -48,6 +49,7 @@ openspec/
 │           └── <domain>/
 │               └── spec.md
 └── config.yaml         # Project configuration (optional)
+```
 
 Dois diretórios principais: 
 
@@ -62,18 +64,22 @@ Quando uma alteração é concluída, suas especificações são mescladas ao di
 **Compreendendo os artefatos**
 Cada pasta de alterações contém artefatos que orientam o trabalho:
 
+```
 Artefato	Propósito
 proposal.md	O "porquê" e o "quê" — abrangem a intenção, o escopo e a abordagem.
 specs/		Especificações Delta mostrando requisitos ADICIONADOS/MODIFICADOS/REMOVIDOS
 design.md	O "como" - abordagem técnica e decisões de arquitetura
 tasks.md	Lista de verificação de implementação com caixas de seleção
+```
 
 Os artefatos se constroem uns sobre os outros:
 
+```
 proposal ──► specs ──► design ──► tasks ──► implement
    ▲           ▲          ▲                    │
    └───────────┴──────────┴────────────────────┘
             update as you learn
+```
             
 Você sempre pode voltar atrás e aprimorar os artefatos anteriores à medida que aprende mais durante a implementação.
 
@@ -440,7 +446,7 @@ O escopo se expandiu para um trabalho completamente diferente.
 A alteração original pode ser marcada como "concluída" de forma independente.
 Os patches confundiriam em vez de esclarecer.
 
-
+```
                      ┌─────────────────────────────────────┐
                      │     Is this the same work?          │
                      └──────────────┬──────────────────────┘
@@ -458,7 +464,7 @@ Os patches confundiriam em vez de esclarecer.
         │                 │  │             │   │               │
         ▼                         ▼  ▼                   ▼    ▼                     ▼
       UPDATE            NEW  UPDATE       NEW  UPDATE          NEW
-    
+```    
     
 ## Melhores práticas
 
@@ -525,6 +531,7 @@ implement-2fa                  wip
 
 ## Guia rápido de comandos
 
+```
 Comando			Propósito					Quando usar
 /opsx:propose		Criar artefatos de mudança e planejamento	Caminho padrão rápido ( coreperfil)
 /opsx:explore		Analise as ideias				Requisitos pouco claros, investigação
@@ -536,7 +543,7 @@ Comando			Propósito					Quando usar
 /opsx:sync		Mesclar especificações delta			Modo expandido, opcional
 /opsx:archive		Conclua a alteração				Todo o trabalho está concluído.
 /opsx:bulk-archive	Arquivar várias alterações			Modo expandido, trabalho paralelo
-
+```
 
 ## Exemplo de comandos setup
 
