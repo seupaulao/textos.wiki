@@ -37,4 +37,5 @@ Welcome to the textos wiki!
 - [Básico Phaser](https://github.com/seupaulao/textos/wiki/B%C3%A1sico-Phaser-%E2%80%90-Javascript)
 - [Valkey](https://github.com/seupaulao/textos/wiki/Iniciando-com-valkey)
 - [OpenSpec](https://github.com/seupaulao/textos/wiki/Um-pouco-de-openspec)
+- [Comandos Uteis Oracle](https://github.com/seupaulao/textos/wiki/Comandos-%C3%9Ateis-Oracle-%E2%80%90-DBMS)
 
