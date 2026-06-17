@@ -1,23 +1,28 @@
 ## SQL Uteis - DBMS - Oracle
 
 ### campos
+```sql
 SELECT column_name,
        data_type
 FROM all_tab_columns
 WHERE owner = 'GRATIFICACAO'
   AND table_name = 'RESULTADO_APURACAO'
 ORDER BY column_id;
-
+```
 
 ### indices
+
+```sql
 SELECT index_name,
        uniqueness
 FROM all_indexes
 WHERE table_owner = 'GRATIFICACAO'
   AND table_name = 'RESULTADO_APURACAO';
-  
+```  
   
 ### chaves
+
+```sql
 
 SELECT c.constraint_name,
        c.constraint_type,
@@ -28,24 +33,28 @@ JOIN all_cons_columns cc
  AND c.constraint_name = cc.constraint_name
 WHERE c.owner = 'GRATIFICACAO'
   AND c.table_name = 'RESULTADO_APURACAO';
+```
   
 ### privilegios
 
-SELECT *
-  2  FROM session_privs
-  3* ORDER BY privilege;
-  
+```sql
+SELECT * FROM session_privs ORDER BY privilege;
+```  
 ### roles
 
-SELECT *
-  2* FROM session_roles;
+```sql
+
+SELECT * FROM session_roles;
+
+```
 
 ### objetos
 
+```sql
 SELECT owner, object_name, object_type
-  2  FROM all_objects
-  3* WHERE UPPER(object_name) = 'RESULTADO_APURACAO';
-  
+  FROM all_objects
+  WHERE UPPER(object_name) = 'RESULTADO_APURACAO';
+```  
 ---
   
   Se você não tem acesso ao `DBMS_METADATA.GET_DDL`, ainda consegue descobrir praticamente toda a estrutura da tabela usando as views `ALL_*`.
