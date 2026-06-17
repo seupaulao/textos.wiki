@@ -38,4 +38,6 @@ Welcome to the textos wiki!
 - [Valkey](https://github.com/seupaulao/textos/wiki/Iniciando-com-valkey)
 - [OpenSpec](https://github.com/seupaulao/textos/wiki/Um-pouco-de-openspec)
 - [Comandos Uteis Oracle](https://github.com/seupaulao/textos/wiki/Comandos-%C3%9Ateis-Oracle-%E2%80%90-DBMS)
+- Azure
+  - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
 
