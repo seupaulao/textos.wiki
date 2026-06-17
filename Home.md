@@ -43,4 +43,5 @@ Welcome to the textos wiki!
   - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
 - Contabilidade
   - [NF, SPED, Serviços](https://github.com/seupaulao/textos/wiki/Servi%C3%A7os-NF-e-SPED)
+  - [Livros JUCEC](https://github.com/seupaulao/textos/wiki/Enviar-livros-JUCEC)
 
