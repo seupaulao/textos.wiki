@@ -44,4 +44,6 @@ Welcome to the textos wiki!
 - Contabilidade
   - [NF, SPED, Serviços](https://github.com/seupaulao/textos/wiki/Servi%C3%A7os-NF-e-SPED)
   - [Livros JUCEC](https://github.com/seupaulao/textos/wiki/Enviar-livros-JUCEC)
+- Linux
+  - [Ciencia de Dados](https://github.com/seupaulao/textos/wiki/Linux-%E2%80%90-Data-Science-%E2%80%90-Study-%E2%80%90-Commands)
 
