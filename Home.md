@@ -1,9 +1,23 @@
 Welcome to the textos wiki!
 
-- AWS
-  - [AWS Cloud Practioner](https://github.com/seupaulao/textos/wiki/aws%E2%80%90cloud%E2%80%90practioner)
-- Azure
-  - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
+- Certificações
+  - AWS
+    - [AWS Cloud Practioner](https://github.com/seupaulao/textos/wiki/aws%E2%80%90cloud%E2%80%90practioner)
+  - Azure
+    - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
+  - Docker 
+    - [DCA](https://store.mirantis.com/product/docker-certified-associate-dca/)
+    - [Testes](https://www.udemy.com/course/docker-certified-associate-dca-practice-tests/?couponCode=MT260622G1)
+  - Google
+    - [Cloud Digital Leader](https://cloud.google.com/learn/certification/cloud-digital-leader?hl=pt-br)
+      - [Path Study](https://www.skills.google/paths/9?hl=pt-br)
+      - [Exame Pŕatico](https://docs.google.com/forms/d/e/1FAIpQLScLXz5OT4dQ4weY8pGa8_FucM1NQ7Dz_SDTBvtRN2Wlx7OAEQ/viewform?hl=pt-br)
+  - Mercado Pago
+    - [API](https://www.mercadopago.com.br/developers/pt/reference)
+    - [Documentação](https://www.mercadopago.com.br/developers/pt/docs#online-payments)
+    - [SDK](https://github.com/mercadopago/sdk-nodejs)
+  - Terraform
+    - [Hashicorp](https://www.hashicorp.com/pt/certification)
 - Linux
   - [Ciencia de Dados](https://github.com/seupaulao/textos/wiki/Linux-%E2%80%90-Data-Science-%E2%80%90-Study-%E2%80%90-Commands)
   - [Redes Básico](https://github.com/seupaulao/textos/wiki/Redes-B%C3%A1sico)
