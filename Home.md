@@ -49,7 +49,7 @@ Welcome to the textos wiki!
   - [Valkey](https://github.com/seupaulao/textos/wiki/Iniciando-com-valkey)
 - Bioinformática
   - [Sanbox Bioinformatica](https://sandbox.bio/)
-  - [Rosalind]/](https://rosalind.info/problems/locations/)
+  - [Rosalind](https://rosalind.info/problems/locations/)
 - Outros
   - [Microcontroladores](https://github.com/seupaulao/textos/wiki/Microcontroladores)
   - [Sentry e Prometheus](https://github.com/seupaulao/textos/wiki/Sentry-e-Prometheus)
