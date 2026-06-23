@@ -22,7 +22,6 @@ Welcome to the textos wiki!
     - [bandit](https://github.com/seupaulao/textos/wiki/bandit_overthewire_solutions)
     - [krypton](https://github.com/seupaulao/textos/wiki/overthewire-%E2%80%90-krpyton)
     - [natas](https://github.com/seupaulao/textos/wiki/Natas)
-- [código morse](https://github.com/seupaulao/textos/wiki/morse)
 - Ciência de Dados
   - [revisão pandas](https://github.com/seupaulao/textos/wiki/pandas%E2%80%90revisao)
   - [Curso de R](https://github.com/seupaulao/textos/wiki/R_curso)
@@ -38,7 +37,7 @@ Welcome to the textos wiki!
 - Java
   - [Problema PKIX](https://github.com/seupaulao/textos/wiki/Java-%E2%80%90-Problema-PKIX)
   - [Treino Lambda Java](https://github.com/seupaulao/textos/wiki/Treino-Lambda-%E2%80%90-diversos-sites)
-- Contabilidade
+- Contabilidade e Matemática
   - [NF, SPED, Serviços](https://github.com/seupaulao/textos/wiki/Servi%C3%A7os-NF-e-SPED)
   - [Livros JUCEC](https://github.com/seupaulao/textos/wiki/Enviar-livros-JUCEC)
   - [Matemática Financeira](https://github.com/seupaulao/textos/wiki/Matematica-Financeira)
@@ -53,3 +52,4 @@ Welcome to the textos wiki!
   - [Sentry e Prometheus](https://github.com/seupaulao/textos/wiki/Sentry-e-Prometheus)
   - [Elastic com kibana](https://github.com/seupaulao/textos/wiki/Elastic-com-kibana)
   - [Emacs KEYS](https://github.com/seupaulao/textos/wiki/keys_emacs)
+  - [código morse](https://github.com/seupaulao/textos/wiki/morse)
