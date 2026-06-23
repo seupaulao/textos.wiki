@@ -1,51 +1,55 @@
 Welcome to the textos wiki!
 
-- [Redes Básico](https://github.com/seupaulao/textos/wiki/Redes-B%C3%A1sico)
-- [GDB](https://github.com/seupaulao/textos/wiki/Debugando-com-GDB)
-- one liners
-  - [sed](https://github.com/seupaulao/textos/wiki/sed%E2%80%90one%E2%80%90liners)
-  - [awk](https://github.com/seupaulao/textos/wiki/awk%E2%80%90one%E2%80%90liners)
-  - [reverse shell](https://github.com/seupaulao/textos/wiki/reverse_shell_oneliners)
-- [básico curl](https://github.com/seupaulao/textos/wiki/curl%E2%80%90basico)
+- AWS
+  - [AWS Cloud Practioner](https://github.com/seupaulao/textos/wiki/aws%E2%80%90cloud%E2%80%90practioner)
+- Azure
+  - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
+- Linux
+  - [Ciencia de Dados](https://github.com/seupaulao/textos/wiki/Linux-%E2%80%90-Data-Science-%E2%80%90-Study-%E2%80%90-Commands)
+  - [Redes Básico](https://github.com/seupaulao/textos/wiki/Redes-B%C3%A1sico)
+  - [NMAP Receitas](https://github.com/seupaulao/textos/wiki/nmap_receitas)
+  - [GDB](https://github.com/seupaulao/textos/wiki/Debugando-com-GDB)
+  - [Comandos Uteis Oracle](https://github.com/seupaulao/textos/wiki/Comandos-%C3%9Ateis-Oracle-%E2%80%90-DBMS)
+  - one liners
+    - [sed](https://github.com/seupaulao/textos/wiki/sed%E2%80%90one%E2%80%90liners)
+    - [awk](https://github.com/seupaulao/textos/wiki/awk%E2%80%90one%E2%80%90liners)
+    - [reverse shell](https://github.com/seupaulao/textos/wiki/reverse_shell_oneliners)
+  - [básico curl](https://github.com/seupaulao/textos/wiki/curl%E2%80%90basico)
+  - [MSSQL Injection Cheat Sheet](https://github.com/seupaulao/textos/wiki/MSSQL-Injection-Cheat-Sheet)
+  - [básico qemu](https://github.com/seupaulao/textos/wiki/qemu%E2%80%90basico)
+  - [Docker](https://github.com/seupaulao/textos/wiki/docker)
+  - overthewire
+    - [bandit](https://github.com/seupaulao/textos/wiki/bandit_overthewire_solutions)
+    - [krypton](https://github.com/seupaulao/textos/wiki/overthewire-%E2%80%90-krpyton)
+    - [natas](https://github.com/seupaulao/textos/wiki/Natas)
 - [código morse](https://github.com/seupaulao/textos/wiki/morse)
-- [MSSQL Injection Cheat Sheet](https://github.com/seupaulao/textos/wiki/MSSQL-Injection-Cheat-Sheet)
-- [básico qemu](https://github.com/seupaulao/textos/wiki/qemu%E2%80%90basico)
-- overthewire
-  - [bandit](https://github.com/seupaulao/textos/wiki/bandit_overthewire_solutions)
-  - [krypton](https://github.com/seupaulao/textos/wiki/overthewire-%E2%80%90-krpyton)
-  - [natas](https://github.com/seupaulao/textos/wiki/Natas)
-- [usando rosebud AI](https://github.com/seupaulao/textos/wiki/rosebud%E2%80%90ai%E2%80%90intro)
 - Ciência de Dados
   - [revisão pandas](https://github.com/seupaulao/textos/wiki/pandas%E2%80%90revisao)
   - [Curso de R](https://github.com/seupaulao/textos/wiki/R_curso)
-- [NMAP Receitas](https://github.com/seupaulao/textos/wiki/nmap_receitas)
-- [AWS Cloud Practioner](https://github.com/seupaulao/textos/wiki/aws%E2%80%90cloud%E2%80%90practioner)
-- [docker](https://github.com/seupaulao/textos/wiki/docker)
-- [Emacs KEYS](https://github.com/seupaulao/textos/wiki/keys_emacs)
 - Algoritmos
   - [Análise](https://github.com/seupaulao/textos/wiki/analise_algoritmos)
   - [Estrutura de Dados](https://github.com/seupaulao/textos/wiki/teoria_DSA)
   - [Teoria dos Grafos](https://github.com/seupaulao/textos/wiki/teoria_grafos)
   - [Ordenação](https://github.com/seupaulao/textos/wiki/ordenacao)
-- [Elastic com kibana](https://github.com/seupaulao/textos/wiki/Elastic-com-kibana)
-- [Matemática Financeira](https://github.com/seupaulao/textos/wiki/Matematica-Financeira)
 - Música
   - [Salmo dos salmos](https://github.com/seupaulao/textos/wiki/Musica-Salmo-dos-salmos)
-- [Microcontroladores](https://github.com/seupaulao/textos/wiki/Microcontroladores)
-- [Redis Básico](https://github.com/seupaulao/textos/wiki/Redis-Basico)
-- [Treino Lambda Java](https://github.com/seupaulao/textos/wiki/Treino-Lambda-%E2%80%90-diversos-sites)
-- [Básico Phaser](https://github.com/seupaulao/textos/wiki/B%C3%A1sico-Phaser-%E2%80%90-Javascript)
-- [Valkey](https://github.com/seupaulao/textos/wiki/Iniciando-com-valkey)
-- [OpenSpec](https://github.com/seupaulao/textos/wiki/Um-pouco-de-openspec)
-- [Comandos Uteis Oracle](https://github.com/seupaulao/textos/wiki/Comandos-%C3%9Ateis-Oracle-%E2%80%90-DBMS)
-- [Sentry e Prometheus](https://github.com/seupaulao/textos/wiki/Sentry-e-Prometheus)
+- Games
+  - [Básico Phaser](https://github.com/seupaulao/textos/wiki/B%C3%A1sico-Phaser-%E2%80%90-Javascript)
 - Java
   - [Problema PKIX](https://github.com/seupaulao/textos/wiki/Java-%E2%80%90-Problema-PKIX)
-- Azure
-  - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
+  - [Treino Lambda Java](https://github.com/seupaulao/textos/wiki/Treino-Lambda-%E2%80%90-diversos-sites)
 - Contabilidade
   - [NF, SPED, Serviços](https://github.com/seupaulao/textos/wiki/Servi%C3%A7os-NF-e-SPED)
   - [Livros JUCEC](https://github.com/seupaulao/textos/wiki/Enviar-livros-JUCEC)
-- Linux
-  - [Ciencia de Dados](https://github.com/seupaulao/textos/wiki/Linux-%E2%80%90-Data-Science-%E2%80%90-Study-%E2%80%90-Commands)
-
+  - [Matemática Financeira](https://github.com/seupaulao/textos/wiki/Matematica-Financeira)
+- Desenvolvimento com IA
+  - [OpenSpec](https://github.com/seupaulao/textos/wiki/Um-pouco-de-openspec)
+  - [usando rosebud AI](https://github.com/seupaulao/textos/wiki/rosebud%E2%80%90ai%E2%80%90intro)
+- NoSQL
+  - [Redis Básico](https://github.com/seupaulao/textos/wiki/Redis-Basico)
+  - [Valkey](https://github.com/seupaulao/textos/wiki/Iniciando-com-valkey)
+- Outros
+  - [Microcontroladores](https://github.com/seupaulao/textos/wiki/Microcontroladores)
+  - [Sentry e Prometheus](https://github.com/seupaulao/textos/wiki/Sentry-e-Prometheus)
+  - [Elastic com kibana](https://github.com/seupaulao/textos/wiki/Elastic-com-kibana)
+  - [Emacs KEYS](https://github.com/seupaulao/textos/wiki/keys_emacs)
