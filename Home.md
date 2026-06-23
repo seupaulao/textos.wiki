@@ -39,6 +39,8 @@ Welcome to the textos wiki!
 - [OpenSpec](https://github.com/seupaulao/textos/wiki/Um-pouco-de-openspec)
 - [Comandos Uteis Oracle](https://github.com/seupaulao/textos/wiki/Comandos-%C3%9Ateis-Oracle-%E2%80%90-DBMS)
 - [Sentry e Prometheus](https://github.com/seupaulao/textos/wiki/Sentry-e-Prometheus)
+- Java
+  - [Problema PKIX](https://github.com/seupaulao/textos/wiki/Java-%E2%80%90-Problema-PKIX)
 - Azure
   - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
 - Contabilidade
