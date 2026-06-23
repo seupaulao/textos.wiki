@@ -11,13 +11,17 @@ Welcome to the textos wiki!
   - Google
     - [Cloud Digital Leader](https://cloud.google.com/learn/certification/cloud-digital-leader?hl=pt-br)
       - [Path Study](https://www.skills.google/paths/9?hl=pt-br)
-      - [Exame Pŕatico](https://docs.google.com/forms/d/e/1FAIpQLScLXz5OT4dQ4weY8pGa8_FucM1NQ7Dz_SDTBvtRN2Wlx7OAEQ/viewform?hl=pt-br)
+      - [Exame Pratica](https://docs.google.com/forms/d/e/1FAIpQLScLXz5OT4dQ4weY8pGa8_FucM1NQ7Dz_SDTBvtRN2Wlx7OAEQ/viewform?hl=pt-br)
+  - Github
+    - [Foundation](https://learn.github.com/certification/GHF)
   - Mercado Pago
     - [API](https://www.mercadopago.com.br/developers/pt/reference)
     - [Documentação](https://www.mercadopago.com.br/developers/pt/docs#online-payments)
     - [SDK](https://github.com/mercadopago/sdk-nodejs)
   - Terraform
     - [Hashicorp](https://www.hashicorp.com/pt/certification)
+  - QA
+    - [ISTQB](https://isqi.org/es/ISTQB-Certified-Tester-Foundation-Level-4.0-CTFL/CT-FL-4.1520)
 - Linux
   - [Ciencia de Dados](https://github.com/seupaulao/textos/wiki/Linux-%E2%80%90-Data-Science-%E2%80%90-Study-%E2%80%90-Commands)
   - [Redes Básico](https://github.com/seupaulao/textos/wiki/Redes-B%C3%A1sico)
