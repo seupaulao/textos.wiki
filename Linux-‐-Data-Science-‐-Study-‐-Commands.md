@@ -1,5 +1,5 @@
 
-## capitulo 01 02 03
+## capitulo 01 02
 
 docker pull datasciencetoolbox/dsatcl2e
 
@@ -12,6 +12,8 @@ OSEMN model for data science
 - Explore
 - Model
 - Interpret
+
+##  capitulo 03 - obtendo dados
 
 curl -s "https://en.wikipedia.org/wiki/List_of_windmills_in_Friesland"
 curl -s "https://en.wikipedia.org/wiki/List_of_windmills_in_Friesland" -O
@@ -47,7 +49,7 @@ curl -s "https://stream.wikimedia.org/v2/stream/recentchange" | sample -s 10 > w
 
 curl -sL "https://www.gutenberg.org/files/11/11-0.txt" | trim
 
-## capitulo 04
+## capitulo 04 - Criando Scripts
 
 curl -sL "https://www.gutenberg.org/files/11/11-0.txt" | 
 tr '[:upper:]' '[:lower:]' | 
@@ -194,3 +196,5 @@ time < alice.txt top-words 5
 time < alice.txt top-words.py 5
 
 time < alice.txt top-words.R 5
+
+## capitulo 05 - Escovando Dados
