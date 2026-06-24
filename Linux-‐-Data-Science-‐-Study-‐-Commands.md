@@ -1,5 +1,18 @@
 
 ## capitulo 01 02 03
+
+docker pull datasciencetoolbox/dsatcl2e
+
+docker run --rm -it datasciencetoolbox/dsatcl2e
+
+OSEMN model for data science
+
+- Obtain
+- Scrub
+- Explore
+- Model
+- Interpret
+
 curl -s "https://en.wikipedia.org/wiki/List_of_windmills_in_Friesland"
 curl -s "https://en.wikipedia.org/wiki/List_of_windmills_in_Friesland" -O
 curl -s "ftp://ftp.gnu.org/welcome.msg" | trim
