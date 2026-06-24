@@ -4,7 +4,10 @@ Welcome to the textos wiki!
   - AWS
     - [AWS Cloud Practioner](https://github.com/seupaulao/textos/wiki/aws%E2%80%90cloud%E2%80%90practioner)
   - Azure
+    - [Learning Path](https://github.com/seupaulao/textos/wiki/Azure-Learning-Path)
     - [Azure Básico](https://github.com/seupaulao/textos/wiki/resumo-servi%C3%A7os-azure)
+    - [Guia Estudos AZ-900](https://learn.microsoft.com/pt-br/credentials/certifications/resources/study-guides/az-900)
+    - [Curso AZ-900](https://learn.microsoft.com/pt-br/credentials/certifications/azure-fundamentals/?practice-assessment-type=certification)
   - Docker 
     - [DCA](https://store.mirantis.com/product/docker-certified-associate-dca/)
     - [Testes](https://www.udemy.com/course/docker-certified-associate-dca-practice-tests/?couponCode=MT260622G1)
