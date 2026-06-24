@@ -128,59 +128,56 @@ curl "https://www.gutenberg.org/files/11/11-0.txt" | top-words 10
 top-words.py
 
 ```
-   1   │ #!/usr/bin/env python
-   2   │ import re
-   3   │ import sys
-   4   │
-   5   │ from collections import Counter
-   6   │ from urllib.request import urlopen
-   7   │
-   8   │ def top_words(text, n):
-   9   │     with urlopen("https://raw.githubusercontent.com/stopwords-iso/stopw
-       │ ords-en/master/stopwords-en.txt") as f:
-  10   │         stopwords = f.read().decode("utf-8").split("\n")
-  11   │
-  12   │     words = re.findall("[a-z']{2,}", text.lower())
-  13   │     words = (w for w in words if w not in stopwords)
-  14   │
-  15   │     for word, count in Counter(words).most_common(n):
-  16   │         print(f"{count:>7} {word}")
-  17   │
-  18   │
-  19   │ if __name__ == "__main__":
-  20   │     text = sys.stdin.read()
-  21   │
-  22   │     try:
-  23   │         n = int(sys.argv[1])
-  24   │     except:
-  25   │         n = 10
-  26   │
-  27   │     top_words(text, n)
+   #!/usr/bin/env python
+   import re
+   import sys
+   from collections import Counter
+   from urllib.request import urlopen
+   
+   def top_words(text, n):
+        with urlopen("https://raw.githubusercontent.com/stopwords-iso/stopwords-en/master/stopwords-en.txt") as f:
+           stopwords = f.read().decode("utf-8").split("\n")
+  
+           words = re.findall("[a-z']{2,}", text.lower())
+           words = (w for w in words if w not in stopwords)
+           for word, count in Counter(words).most_common(n):
+               print(f"{count:>7} {word}")
+
+  if __name__ == "__main__":
+       text = sys.stdin.read()
+  
+       try:
+           n = int(sys.argv[1])
+       except:
+           n = 10
+   top_words(text, n)
 ```
 
 top-word.R
 
 ```
-   1   │ #!/usr/bin/env Rscript
-   2   │ n <- as.integer(commandArgs(trailingOnly = TRUE))
-   3   │ if (length(n) == 0) n <- 10
-   4   │
-   5   │ f_stopwords <- url("https://raw.githubusercontent.com/stopwords-iso/sto
-       │ pwords-en/master/stopwords-en.txt")
-   6   │ stopwords <- readLines(f_stopwords, warn = FALSE)
-   7   │ close(f_stopwords)
-   8   │
-   9   │ f_text <- file("stdin")
-  10   │ lines <- tolower(readLines(f_text))
-  11   │
-  12   │ words <- unlist(regmatches(lines, gregexpr("[a-z']{2,}", lines)))
-  13   │ words <- words[is.na(match(words, stopwords))]
-  14   │
-  15   │ counts <- sort(table(words), decreasing = TRUE)
-  16   │ cat(sprintf("%7d %s\n", counts[1:n], names(counts[1:n])), sep = "")
-  17   │ close(f_text)
+    #!/usr/bin/env Rscript
+    n <- as.integer(commandArgs(trailingOnly = TRUE))
+    if (length(n) == 0) n <- 10
+   
+    f_stopwords <- url("https://raw.githubusercontent.com/stopwords-iso/sto
+    pwords-en/master/stopwords-en.txt")
+    stopwords <- readLines(f_stopwords, warn = FALSE)
+    close(f_stopwords)
+   
+    f_text <- file("stdin")
+    lines <- tolower(readLines(f_text))
+  
+    words <- unlist(regmatches(lines, gregexpr("[a-z']{2,}", lines)))
+    words <- words[is.na(match(words, stopwords))]
+   
+    counts <- sort(table(words), decreasing = TRUE)
+    cat(sprintf("%7d %s\n", counts[1:n], names(counts[1:n])), sep = "")
+    close(f_text)
 ```
 
 time < alice.txt top-words 5
+
 time < alice.txt top-words.py 5
+
 time < alice.txt top-words.R 5
