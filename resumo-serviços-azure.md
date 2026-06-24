@@ -59,11 +59,19 @@ O AKS usa recursos de nó para ajudar a função de nós como parte do cluster. 
 
 **SO**
 
-O AKS é compatível com Ubuntu 22.04 e Azure Linux 2.0 para o sistema operacional dos nós em pools de nós Linux. Para os pools de nós Windows, o AKS é compatível com o Windows Server 2022 como sistema operacional padrão. O Windows Server 2019 será desativado após a versão 1.32 do Kubernetes chegar ao fim da vida útil e não terá suporte em versões futuras. Se você precisar atualizar a versão do seu sistema operacional Windows, confira o artigo sobre como Atualizar do Windows Server 2019 para o Windows Server 2022. Para mais informações sobre o uso do Windows Server no AKS, confira o artigo de Considerações sobre contêineres Windows no Serviço de Kubernetes do Azure (AKS).
+O AKS é compatível com Ubuntu 22.04 e Azure Linux 2.0 para o sistema operacional dos nós em pools de nós Linux. 
+
+Para os pools de nós Windows, o AKS é compatível com o Windows Server 2022 como sistema operacional padrão. 
+
+O Windows Server 2019 será desativado após a versão 1.32 do Kubernetes chegar ao fim da vida útil e não terá suporte em versões futuras. Se você precisar atualizar a versão do seu sistema operacional Windows, confira o artigo sobre como Atualizar do Windows Server 2019 para o Windows Server 2022. 
+
+Para mais informações sobre o uso do Windows Server no AKS, confira o artigo de Considerações sobre contêineres Windows no Serviço de Kubernetes do Azure (AKS).
 
 **Runtime de contêiner**
 
-O runtime do contêiner é um software que executa contêineres e gerencia imagens de contêineres em um nó. O runtime ajuda a abstrair as chamadas sys ou a funcionalidade específica do SO para executar contêineres no Linux ou no Windows. Para pools de nós do Linux, containerd é usado para pools de nós usando o Kubernetes versão 1.19 e superior. Para pools de nós do Windows Server 2019 e 2022, containerd está em disponibilidade geral e é a única opção de runtime de contêiner no Kubernetes 1.23 e superior.
+O runtime do contêiner é um software que executa contêineres e gerencia imagens de contêineres em um nó. O runtime ajuda a abstrair as chamadas sys ou a funcionalidade específica do SO para executar contêineres no Linux ou no Windows. 
+
+Para pools de nós do Linux, containerd é usado para pools de nós usando o Kubernetes versão 1.19 e superior. Para pools de nós do Windows Server 2019 e 2022, containerd está em disponibilidade geral e é a única opção de runtime de contêiner no Kubernetes 1.23 e superior.
 
 **Pods**
 
@@ -71,7 +79,11 @@ Um pod é um conjunto de um ou mais contêineres que compartilham os mesmos recu
 
 **Pools de nós**
 
-No AKS, nós com a mesma configuração são organizados em pools de nós. Esses pools contêm os conjuntos de dimensionamento de máquinas virtuais e máquinas virtuais (VMs) que executam seus aplicativos. Ao criar um cluster do AKS, você define o número inicial de nós e seu tamanho (SKU), que cria um pool de nós do sistema. Os pools de nós do sistema atendem à principal finalidade de hospedar pods críticos do sistema, como CoreDNS e konnectivity. Para dar suporte a aplicativos que têm demandas de armazenamento ou de computação diferentes, você pode criar pools de nós de usuário. Os pools de nós do usuário atendem à principal finalidade de hospedar os pods de aplicativo.
+No AKS, nós com a mesma configuração são organizados em pools de nós. Esses pools contêm os conjuntos de dimensionamento de máquinas virtuais e máquinas virtuais (VMs) que executam seus aplicativos. 
+
+Ao criar um cluster do AKS, você define o número inicial de nós e seu tamanho (SKU), que cria um pool de nós do sistema. Os pools de nós do sistema atendem à principal finalidade de hospedar pods críticos do sistema, como CoreDNS e konnectivity. 
+
+Para dar suporte a aplicativos que têm demandas de armazenamento ou de computação diferentes, você pode criar pools de nós de usuário. Os pools de nós do usuário atendem à principal finalidade de hospedar os pods de aplicativo.
 
 Para obter mais informações, confira como Criar pools de nós no AKS e como Gerenciar pools de nós no AKS.
 
@@ -110,9 +122,17 @@ O AKS oferece três categorias de preços para o gerenciamento de clusters: Grat
 
 O AKS permite implantar rapidamente um cluster do Kubernetes no Azure pronto para produção. Saiba como usar o AKS com estes guias de início rápido, tutoriais e exemplos.
 
-O AKS (Serviço de Kubernetes do Azure) é um serviço de Kubernetes gerenciado que você pode usar para implantar e gerenciar aplicativos conteinerizados. Você precisa de conhecimento mínimo de orquestração de contêiner para usar o AKS. O AKS reduz a complexidade e a sobrecarga operacional de gerenciar o Kubernetes passando grande parte dessa responsabilidade para o Azure. O AKS é uma plataforma ideal para implantar e gerenciar aplicativos conteinerizados que exigem alta disponibilidade, escalabilidade e portabilidade e para implantar aplicativos em várias regiões, usando ferramentas de software livre e integração com ferramentas de DevOps existentes.
+O AKS (Serviço de Kubernetes do Azure) é um serviço de Kubernetes gerenciado que você pode usar para implantar e gerenciar aplicativos conteinerizados. Você precisa de conhecimento mínimo de orquestração de contêiner para usar o AKS. 
 
-O AKS reduz a complexidade e a sobrecarga operacional de gerenciar o Kubernetes passando essa responsabilidade para o Azure. Quando você cria um cluster do AKS, o Azure cria e configura automaticamente um plano de controle para você sem nenhum custo. A plataforma do Azure gerencia o plano de controle do AKS, que é responsável pelos objetos do Kubernetes e nós de trabalho que você implanta para executar seus aplicativos. O Azure cuida de operações críticas, como monitoramento e manutenção de integridade, e você paga apenas pelos nós do AKS que executam seus aplicativos.
+O AKS reduz a complexidade e a sobrecarga operacional de gerenciar o Kubernetes passando grande parte dessa responsabilidade para o Azure. 
+
+O AKS é uma plataforma ideal para implantar e gerenciar aplicativos conteinerizados que exigem alta disponibilidade, escalabilidade e portabilidade e para implantar aplicativos em várias regiões, usando ferramentas de software livre e integração com ferramentas de DevOps existentes.
+
+O AKS reduz a complexidade e a sobrecarga operacional de gerenciar o Kubernetes passando essa responsabilidade para o Azure. 
+
+Quando você cria um cluster do AKS, o Azure cria e configura automaticamente um plano de controle para você sem nenhum custo. 
+
+A plataforma do Azure gerencia o plano de controle do AKS, que é responsável pelos objetos do Kubernetes e nós de trabalho que você implanta para executar seus aplicativos. O Azure cuida de operações críticas, como monitoramento e manutenção de integridade, e você paga apenas pelos nós do AKS que executam seus aplicativos.
 
 **Quando usar o AKS**
 
@@ -168,15 +188,21 @@ Artigo
 3 colaboradores
 
 
-O AKS (Serviço de Kubernetes do Azure) oferece uma experiência que torna as tarefas mais comuns no Kubernetes rápidas e sem atritos, preservando a flexibilidade, a extensibilidade e a consistência do Kubernetes. O Azure cuida da configuração do cluster, incluindo gerenciamento de nós, dimensionamento, segurança e configurações pré-configuradas que seguem recomendações bem arquitetada do AKS. Os clusters automáticos alocam dinamicamente recursos de computação com base nos requisitos de carga de trabalho específicos e são ajustados para executar aplicativos de produção.
+O AKS (Serviço de Kubernetes do Azure) oferece uma experiência que torna as tarefas mais comuns no Kubernetes rápidas e sem atritos, preservando a flexibilidade, a extensibilidade e a consistência do Kubernetes. 
 
-Produção pronta por padrão: os clusters são pré-configurados para uso de produção ideal, adequado para a maioria dos aplicativos. Eles oferecem pools de nós totalmente gerenciados que alocam e escalam recursos automaticamente com base em suas necessidades de carga de trabalho. Os pods são empacotados com eficiência para maximizar a utilização de recursos.
+O Azure cuida da configuração do cluster, incluindo gerenciamento de nós, dimensionamento, segurança e configurações pré-configuradas que seguem recomendações bem arquitetada do AKS. Os clusters automáticos alocam dinamicamente recursos de computação com base nos requisitos de carga de trabalho específicos e são ajustados para executar aplicativos de produção.
 
-Melhores prática internas e proteções: os clusters automáticos do AKS têm uma configuração padrão protegida, com muitas configurações de segurança de cluster, aplicativo e rede habilitadas por padrão. O AKS corrige automaticamente os nós e os componentes do cluster durante agendamentos de manutenção planejada.
+Produção pronta por padrão: os clusters são pré-configurados para uso de produção ideal, adequado para a maioria dos aplicativos. 
+
+Eles oferecem pools de nós totalmente gerenciados que alocam e escalam recursos automaticamente com base em suas necessidades de carga de trabalho. Os pods são empacotados com eficiência para maximizar a utilização de recursos.
+
+Melhores prática internas e proteções: os clusters automáticos do AKS têm uma configuração padrão protegida, com muitas configurações de segurança de cluster, aplicativo e rede habilitadas por padrão. 
+
+O AKS corrige automaticamente os nós e os componentes do cluster durante agendamentos de manutenção planejada.
 
 Código para Kubernetes em minutos: vá de uma imagem de contêiner para um aplicativo implantado que adere aos padrões de práticas recomendadas em minutos, com acesso aos recursos abrangentes da API do Kubernetes e seu ecossistema avançado.
 
-Comparação de recursos Automático e Standard do AKS
+**Comparação de recursos Automático e Standard do AKS**
 
 A tabela a seguir fornece uma comparação de opções disponíveis, pré-configuradas e padrão no AKS Automático e no AKS Standard. Para obter mais informações sobre se recursos específicos estão disponíveis no Automático, talvez seja necessário verificar a documentação desse recurso.
 
@@ -194,21 +220,25 @@ O Cloud Shell mantém seus arquivos em sua localização $HOME usando um compart
 
 Estação de trabalho configurada e autenticada do Azure
 
-A Microsoft gerencia o Cloud Shell para que você não precise fazer isso. O Cloud Shell vem com ferramentas populares de linha de comando e suporte a idiomas. O Cloud Shell autentica automaticamente com segurança para acesso instantâneo aos seus recursos por meio da CLI do Azure ou dos cmdlets do Azure PowerShell. Veja a lista de ferramentas instaladas no Cloud Shell.
+A Microsoft gerencia o Cloud Shell para que você não precise fazer isso. 
+
+O Cloud Shell vem com ferramentas populares de linha de comando e suporte a idiomas. 
+
+O Cloud Shell autentica automaticamente com segurança para acesso instantâneo aos seus recursos por meio da CLI do Azure ou dos cmdlets do Azure PowerShell. Veja a lista de ferramentas instaladas no Cloud Shell.
 
 O Cloud Shell oferece um editor de texto gráfico integrado para você criar e editar arquivos para implantação contínua por meio da CLI do Azure ou do Azure PowerShell. Para obter mais informações, confira Usando o editor do Cloud Shell do Azure.
 
-Segurança e conformidade
+#### Segurança e conformidade
 
-Criptografia em repouso
+**Criptografia em repouso**
 
 Por padrão, toda a infraestrutura do Cloud Shell está em conformidade com a criptografia dupla em repouso. Não, você não precisa configurar nada.
 
-Permissões do shell
+**Permissões do shell**
 
 Sua conta de usuário tem as permissões de um usuário regular do Linux.
 
-Preços
+**Preços**
 
 O uso do computador que hospeda o Cloud Shell é gratuito. O Cloud Shell requer uma conta de armazenamento para hospedar o compartilhamento de Arquivos do Azure montado. Custos de armazenamento regulares se aplicam.
 
@@ -216,40 +246,55 @@ O Azure Cloud Shell é um terminal baseado em navegador que fornece uma experiê
 
 O Azure Cloud Shell é executado no Azure Linux, a distribuição Linux da Microsoft para produtos e serviços de borda de infraestrutura de nuvem. Você pode escolher Bash ou PowerShell como o shell padrão.
 
-Recursos
+#### Recursos
 
-Ambiente seguro
+**Ambiente seguro**
 
 A Microsoft compila internamente todos os pacotes incluídos no repositório Azure Linux para ajudar a proteger contra ataques da cadeia de suprimentos. Para obter mais informações ou solicitar alterações na imagem do Azure Linux, consulte o repositório GitHub do Cloud Shell.
 
 O Cloud Shell autentica automaticamente sua conta do Azure para permitir acesso seguro à CLI do Azure, ao Azure PowerShell e a outras ferramentas de gerenciamento de nuvem.
 
-Persistência de $HOME entre as sessões
-Ao iniciar o Cloud Shell pela primeira vez, você tem a opção de usar o Cloud Shell com ou sem uma conta de armazenamento anexada. Optar por continuar sem armazenamento é a maneira mais rápida de começar a usar o Cloud Shell. O uso do Cloud Shell sem armazenamento é conhecido como uma sessão efêmera. Quando você fecha a janela do Cloud Shell, todos os arquivos salvos são excluídos e não persistem entre as sessões.
+**Persistência de $HOME entre as sessões**
 
-Para persistir arquivos entre sessões, você pode optar por montar uma conta de armazenamento. O Cloud Shell anexa automaticamente seu armazenamento (montado como $HOME\clouddrive) para todas as sessões futuras. Além disso, seu diretório $HOME é mantido como um arquivo .img em seu compartilhamento de arquivos do Azure. Os arquivos e o estado do computador fora de $HOME não persistem entre sessões. Saiba mais sobre a Persistência de arquivos no Cloud Shell.
+Ao iniciar o Cloud Shell pela primeira vez, você tem a opção de usar o Cloud Shell com ou sem uma conta de armazenamento anexada. Optar por continuar sem armazenamento é a maneira mais rápida de começar a usar o Cloud Shell. 
+
+O uso do Cloud Shell sem armazenamento é conhecido como uma sessão efêmera. 
+
+Quando você fecha a janela do Cloud Shell, todos os arquivos salvos são excluídos e não persistem entre as sessões.
+
+Para persistir arquivos entre sessões, você pode optar por montar uma conta de armazenamento. 
+
+O **Cloud Shell** anexa automaticamente seu armazenamento (montado como $HOME\clouddrive) para todas as sessões futuras. 
+
+Além disso, seu diretório $HOME é mantido como um arquivo .img em seu compartilhamento de arquivos do Azure. 
+
+Os arquivos e o estado do computador fora de $HOME não persistem entre sessões. Saiba mais sobre a Persistência de arquivos no Cloud Shell.
 
 Use as práticas recomendadas ao armazenar segredos, como chaves SSH. Você pode usar o Azure Key Vault para armazenar e recuperar suas chaves com segurança. Para obter mais informações, consulte Gerenciar o Key Vault usando a CLI do Azure.
 
-Unidade do Azure (Azure:)
+**Unidade do Azure (Azure:)**
 
-O PowerShell no Cloud Shell fornece a unidade do Azure (Azure:). Você pode alternar para a unidade do Azure com cd Azure: e de volta para o diretório base com cd ~. A unidade do Azure permite a fácil detecção e a navegação semelhante a um sistema de arquivos dos recursos do Azure, como Computação, Rede, Armazenamento e outros. Você pode continuar usando os cmdlets do Azure PowerShell comuns para gerenciar esses recursos, independentemente da unidade em que estiver.
+O PowerShell no Cloud Shell fornece a unidade do Azure (Azure:). Você pode alternar para a unidade do Azure com cd Azure: e de volta para o diretório base com cd ~. 
 
-Ampla integração com ferramentas de software livre
+A unidade do Azure permite a fácil detecção e a navegação semelhante a um sistema de arquivos dos recursos do Azure, como Computação, Rede, Armazenamento e outros. 
+
+Você pode continuar usando os cmdlets do Azure PowerShell comuns para gerenciar esses recursos, independentemente da unidade em que estiver.
+
+**Ampla integração com ferramentas de software livre**
 
 O Cloud Shell inclui autenticação pré-configurada para ferramentas de software livre, como Terraform, Ansible e Chef InSpec.
 
-Ferramentas pré-instaladas
+**Ferramentas pré-instaladas**
 
 As ferramentas mais comumente utilizadas são pré-instaladas no Cloud Shell. Essa coleção de ferramentas selecionada é atualizada mensalmente. Use os comandos a seguir para visualizar a lista atual de ferramentas e versões.
 
-No PowerShell, use o comando Get-Module -ListAvailable para obter uma lista do módulo instalado
+- No PowerShell, use o comando Get-Module -ListAvailable para obter uma lista do módulo instalado
 
-No Bash ou no PowerShell
+- No Bash ou no PowerShell
 
-Use o comando tdnf list para listar os pacotes TDNF instalados
+- Use o comando tdnf list para listar os pacotes TDNF instalados
 
-Use o comando pip3 list para listar os pacotes Python instalados
+- Use o comando pip3 list para listar os pacotes Python instalados
 
 **Pré-requisitos**
 
@@ -257,19 +302,13 @@ Antes de usar o Azure Cloud Shell, você deve registrar o provedor de recursos d
 
 Para ver todos os provedores de recursos e o status do registro para a sua assinatura:
 
-Entre no portal do Azure.
-
-No menu do portal do Azure, procure Assinaturas. Selecione-as entre as opções disponíveis.
-
-Selecione a assinatura que você deseja exibir.
-
-No menu à esquerda, em Configurações, selecione Provedores de recursos.
-
-Na caixa de pesquisa, insira cloudshell para pesquisar o provedor de recursos.
-
-Selecione o registro do provedor de recursos do Microsoft.CloudShell na lista de provedores.
-
-Selecione Registrar para alterar o status de não registrado para Registrado.
+1. Entre no portal do Azure.
+2. No menu do portal do Azure, procure Assinaturas. Selecione-as entre as opções disponíveis.
+3. Selecione a assinatura que você deseja exibir.
+4. No menu à esquerda, em Configurações, selecione Provedores de recursos.
+5. Na caixa de pesquisa, insira cloudshell para pesquisar o provedor de recursos.
+6. Selecione o registro do provedor de recursos do Microsoft.CloudShell na lista de provedores.
+7. Selecione Registrar para alterar o status de não registrado para Registrado.
 
 ### Documentação da Área de Trabalho Virtual do Azure
 
@@ -277,57 +316,45 @@ Entregue com segurança áreas de trabalho virtuais e aplicativos remotamente co
 
 A Área de Trabalho Virtual do Azure é um serviço de virtualização de aplicativos e área de trabalho executado no Azure. Aqui estão alguns dos principais destaques:
 
-Forneça uma experiência completa do Windows com Windows 11, Windows 10 ou Windows Server. Use uma sessão para atribuir dispositivos a apenas um usuário ou use várias sessões para escalabilidade.
-
-Ofereça áreas de trabalho completas ou use o RemoteApp para fornecer aplicativos individuais.
-
-Apresente os Aplicativos do Microsoft 365 para Empresas e otimize-os para execução em cenários virtuais com vários usuários.
-
-Instale sua linha de negócios ou aplicativos personalizados que você pode executar em qualquer lugar, incluindo aplicativos nos formatos Win32, MSIX e Appx.
-
-Forneça SaaS (Software como serviço) para uso externo.
-
-Substitua as implantações de RDS (Serviços de Área de Trabalho Remota) existentes.
-
-Gerencie as áreas de trabalho e os aplicativos de diferentes sistemas operacionais do Windows e do Windows Server com uma experiência de gerenciamento unificada.
-
-Hospede desktops e aplicativos no local em uma configuração híbrida com o Azure Local.
+1. Forneça uma experiência completa do Windows com Windows 11, Windows 10 ou Windows Server. Use uma sessão para atribuir dispositivos a apenas um usuário ou use várias sessões para escalabilidade.
+2. Ofereça áreas de trabalho completas ou use o RemoteApp para fornecer aplicativos individuais.
+3. Apresente os Aplicativos do Microsoft 365 para Empresas e otimize-os para execução em cenários virtuais com vários usuários.
+4. Instale sua linha de negócios ou aplicativos personalizados que você pode executar em qualquer lugar, incluindo aplicativos nos formatos Win32, MSIX e Appx.
+5. Forneça SaaS (Software como serviço) para uso externo.
+6. Substitua as implantações de RDS (Serviços de Área de Trabalho Remota) existentes.
+7. Gerencie as áreas de trabalho e os aplicativos de diferentes sistemas operacionais do Windows e do Windows Server com uma experiência de gerenciamento unificada.
+8. Hospede desktops e aplicativos no local em uma configuração híbrida com o Azure Local.
 
 **Principais recursos**
 
 Com a Área de Trabalho Virtual do Azure, você pode configurar um ambiente escalonável e flexível:
 
-Crie um ambiente completo de virtualização de área de trabalho em sua assinatura do Azure sem executar servidores de gateway.
-
-Configurações flexíveis para acomodar suas diversas cargas de trabalho.
-
-Traga sua própria imagem para cargas de trabalho de produção ou de teste por meio da Galeria do Azure.
-
-Reduza os custos com recursos em pool de várias sessões. Com o novo recurso de várias sessões do Windows 11 e do Windows 10 Enterprise, exclusivo da Área de Trabalho Virtual do Azure ou do Windows Server, você pode reduzir bastante o número de máquinas virtuais e a sobrecarga do sistema operacional e, ao mesmo tempo, fornecer os mesmos recursos aos seus usuários.
-
-Forneça uma propriedade individual por meio de áreas de trabalho pessoais (persistentes).
-
-Aumente ou diminua a capacidade automaticamente com base na hora do dia, em dias específicos da semana ou nas alterações de demanda, ajudando a gerenciar os custos.
+1. Crie um ambiente completo de virtualização de área de trabalho em sua assinatura do Azure sem executar servidores de gateway.
+2. Configurações flexíveis para acomodar suas diversas cargas de trabalho.
+3. Traga sua própria imagem para cargas de trabalho de produção ou de teste por meio da Galeria do Azure.
+4. Reduza os custos com recursos em pool de várias sessões. Com o novo recurso de várias sessões do Windows 11 e do Windows 10 Enterprise, exclusivo da Área de Trabalho Virtual do Azure ou do Windows Server, você pode reduzir bastante o número de máquinas virtuais e a sobrecarga do sistema operacional e, ao mesmo tempo, fornecer os mesmos recursos aos seus usuários.
+5. Forneça uma propriedade individual por meio de áreas de trabalho pessoais (persistentes).
+6. Aumente ou diminua a capacidade automaticamente com base na hora do dia, em dias específicos da semana ou nas alterações de demanda, ajudando a gerenciar os custos.
 
 Você pode implantar e gerenciar áreas de trabalho virtuais e aplicativos:
 
-Use o portal do Azure, a CLI do Azure, o PowerShell e a API REST para criar e configurar pools de host, grupos de aplicativos, espaços de trabalho, atribuir usuários e publicar recursos.
+* Use o portal do Azure, a CLI do Azure, o PowerShell e a API REST para criar e configurar pools de host, grupos de aplicativos, espaços de trabalho, atribuir usuários e publicar recursos.
 
-Publique aplicativos remotos completos de área de trabalho ou individuais por um único pool de hosts, crie grupos de aplicativos individuais para diferentes conjuntos de usuários ou, até mesmo, atribua usuários a vários grupos de aplicativos para reduzir o número de imagens.
+* Publique aplicativos remotos completos de área de trabalho ou individuais por um único pool de hosts, crie grupos de aplicativos individuais para diferentes conjuntos de usuários ou, até mesmo, atribua usuários a vários grupos de aplicativos para reduzir o número de imagens.
 
-Enquanto gerencia seu ambiente, use o acesso delegado interno para atribuir funções e coletar diagnóstico para compreender os vários erros de configuração ou de usuário.
+* Enquanto gerencia seu ambiente, use o acesso delegado interno para atribuir funções e coletar diagnóstico para compreender os vários erros de configuração ou de usuário.
 
-Obtenha as principais informações e métricas sobre seu ambiente e os usuários que se conectam a ele com os Insights da Área de Trabalho Virtual do Azure.
+* Obtenha as principais informações e métricas sobre seu ambiente e os usuários que se conectam a ele com os Insights da Área de Trabalho Virtual do Azure.
 
-Gerencie apenas a imagem e as máquinas virtuais que você usa para as sessões em sua assinatura do Azure, não a infraestrutura. Você não precisa gerenciar pessoalmente as funções de infraestrutura de suporte, como um gateway ou agente, como você faz com os Serviços de Área de Trabalho Remota.
+* Gerencie apenas a imagem e as máquinas virtuais que você usa para as sessões em sua assinatura do Azure, não a infraestrutura. Você não precisa gerenciar pessoalmente as funções de infraestrutura de suporte, como um gateway ou agente, como você faz com os Serviços de Área de Trabalho Remota.
 
 Conectar usuários:
 
-Depois de atribuídos, os usuários podem se conectar aos aplicativos e áreas de trabalho do Windows deles publicados usando o Aplicativo do Windows ou o cliente de Área de Trabalho Remota. Conecte-se de qualquer dispositivo por meio de um aplicativo nativo em seu dispositivo ou usando um navegador da Web com o cliente Web HTML5.
+* Depois de atribuídos, os usuários podem se conectar aos aplicativos e áreas de trabalho do Windows deles publicados usando o Aplicativo do Windows ou o cliente de Área de Trabalho Remota. Conecte-se de qualquer dispositivo por meio de um aplicativo nativo em seu dispositivo ou usando um navegador da Web com o cliente Web HTML5.
 
-Estabeleça usuários com segurança por meio de conexões reversas com o serviço, para que você nunca precise deixar as portas de entrada abertas.
+* Estabeleça usuários com segurança por meio de conexões reversas com o serviço, para que você nunca precise deixar as portas de entrada abertas.
 
-A Área de Trabalho Virtual do Azure é um serviço que oferece aos usuários acesso fácil e seguro às suas áreas de trabalho e aplicativos virtualizados. Este artigo informa um pouco mais sobre a terminologia e a estrutura geral da Área de Trabalho Virtual do Azure.
+* A Área de Trabalho Virtual do Azure é um serviço que oferece aos usuários acesso fácil e seguro às suas áreas de trabalho e aplicativos virtualizados. Este artigo informa um pouco mais sobre a terminologia e a estrutura geral da Área de Trabalho Virtual do Azure.
 
 **Pools de hosts**
 
@@ -335,15 +362,21 @@ Um pool de host é uma coleção de máquinas virtuais do Azure que são registr
 
 Um pool de hosts pode ser um dos dois tipos:
 
-Pessoal, onde cada host de sessão é atribuído a um usuário individual. Os pools de hosts pessoais fornecem áreas de trabalho dedicadas aos usuários finais que otimizam ambientes para desempenho e separação de dados.
+* `Pessoal`, onde cada host de sessão é atribuído a um usuário individual. 
 
-Em pool, onde as sessões de usuário podem ser balanceadas por carga para qualquer host de sessão no pool de host. Pode haver vários usuários diferentes em um único host de sessão ao mesmo tempo. Os pools de hosts em pool fornecem uma experiência remota compartilhada para os usuários finais, o que garante custos mais baixos e maior eficiência.
+Os pools de hosts pessoais fornecem áreas de trabalho dedicadas aos usuários finais que otimizam ambientes para desempenho e separação de dados.
+
+* `Em pool`, onde as sessões de usuário podem ser balanceadas por carga para qualquer host de sessão no pool de host. 
+
+Pode haver vários usuários diferentes em um único host de sessão ao mesmo tempo. 
+
+Os pools de hosts em pool fornecem uma experiência remota compartilhada para os usuários finais, o que garante custos mais baixos e maior eficiência.
 
 Há também duas abordagens de gerenciamento para pools de hosts:
 
-Configuração do host de sessão (versão prévia), em que a Área de Trabalho Virtual do Azure gerencia o ciclo de vida dos hosts de sessão em um pool de hosts para você usando uma combinação de recursos nativos.
+* `Configuração do host de sessão` (versão prévia), em que a Área de Trabalho Virtual do Azure gerencia o ciclo de vida dos hosts de sessão em um pool de hosts para você usando uma combinação de recursos nativos.
 
-Padrão, no qual você gerencia a criação, atualização e dimensionamento de hosts de sessão em um pool de hosts.
+* `Padrão`, no qual você gerencia a criação, atualização e dimensionamento de hosts de sessão em um pool de hosts.
 
 Para obter mais informações, consulte abordagens de gerenciamento do pool de hosts.
 
@@ -359,21 +392,28 @@ Um grupo de aplicativos controla o acesso a uma área de trabalho completa ou a 
 
 Ao criar um grupo de aplicativos, ele pode ser um dos dois tipos:
 
-Área de trabalho: os usuários acessam a área de trabalho completa do Windows a partir de um host de sessão. Disponível com pools de host pessoais ou em pool.
-
-RemoteApp: os usuários acessam aplicativos individuais selecionados e publicados no grupo de aplicativos. Disponível somente com pools de host em pool.
+1. `Área de trabalho`: os usuários acessam a área de trabalho completa do Windows a partir de um host de sessão. Disponível com pools de host pessoais ou em pool.
+2. `RemoteApp`: os usuários acessam aplicativos individuais selecionados e publicados no grupo de aplicativos. Disponível somente com pools de host em pool.
 
 Nos pools de host em pool, você pode atribuir os dois tipos de grupo de aplicativos ao mesmo pool de hosts ao mesmo tempo. Você só pode atribuir um único grupo de aplicativos da área de trabalho por pool de host, mas também pode atribuir vários grupos de aplicativos RemoteApp ao mesmo pool de host.
 
-Os pools de host têm uma configuração de tipo de grupo de aplicativos preferencial. Se um usuário final tiver uma área de trabalho e grupos de aplicativos RemoteApp atribuídos a eles no mesmo pool de host, ele verá apenas os recursos do tipo de grupo de aplicativos preferencial. Os usuários atribuídos a vários grupos de aplicativos do RemoteApp atribuídos ao mesmo pool de hosts têm acesso a uma agregação de todos os aplicativos nos grupos de aplicativos aos quais estão atribuídos.
+Os pools de host têm uma configuração de tipo de grupo de aplicativos preferencial. 
+
+Se um usuário final tiver uma área de trabalho e grupos de aplicativos RemoteApp atribuídos a eles no mesmo pool de host, ele verá apenas os recursos do tipo de grupo de aplicativos preferencial. 
+
+Os usuários atribuídos a vários grupos de aplicativos do RemoteApp atribuídos ao mesmo pool de hosts têm acesso a uma agregação de todos os aplicativos nos grupos de aplicativos aos quais estão atribuídos.
 
 Para saber mais sobre grupos de aplicativos, consulte Comportamento de tipo de grupo de aplicativos preferencial para pools de hosts em pool.
 
-Workspaces
+**Workspaces**
 
-Um workspace é um agrupamento lógico de grupos de aplicativos. Cada grupo de aplicativos deve estar associado a um espaço de trabalho para que os usuários vejam as áreas de trabalho e os aplicativos publicados neles. Um grupo de aplicativos só pode ser atribuído a um único workspace.
+Um workspace é um agrupamento lógico de grupos de aplicativos. 
 
-Usuários finais
+Cada grupo de aplicativos deve estar associado a um espaço de trabalho para que os usuários vejam as áreas de trabalho e os aplicativos publicados neles. 
+
+Um grupo de aplicativos só pode ser atribuído a um único workspace.
+
+**Usuários finais**
 
 Depois de atribuir os usuários aos seus grupos de aplicativos, eles podem se conectar a uma implantação da Área de Trabalho Virtual do Azure com qualquer um dos clientes da Área de Trabalho Virtual do Azure.
 
@@ -381,15 +421,15 @@ Depois de atribuir os usuários aos seus grupos de aplicativos, eles podem se co
 
 Nesta seção, abordamos cada um dos três tipos de sessões de usuários finais.
 
-Sessão de usuário ativa
+**Sessão de usuário ativa**
 
 Uma `sessão de usuário` é considerada `ativa` quando um usuário entra e se conecta à sua área de trabalho ou ao recurso RemoteApp.
 
-Sessão de usuário desconectada
+**Sessão de usuário desconectada**
 
 Uma `sessão de usuário desconectada` é uma sessão inativa da qual o usuário ainda não se desconectou. Quando um usuário fecha a janela de sessão remota sem sair da sessão, a sessão é desconectada. Quando um usuário se reconectar aos recursos remotos, ele será redirecionado para a sessão desconectada no host de sessão no qual estava trabalhando. Neste ponto, a sessão desconectada se torna uma sessão ativa novamente.
 
-Sessão de usuário pendente
+**Sessão de usuário pendente**
 
 Uma `sessão de usuário pendente` é uma sessão de espaço reservado que separa um ponto na máquina virtual com balanceamento de carga para o usuário. Como o processo de entrada pode levar de 30 segundos a cinco minutos, dependendo do perfil do usuário, essa sessão de espaço reservado garante que o usuário não seja expulso da sessão caso outro usuário conclua o processo de entrada primeiro.
 
@@ -407,7 +447,7 @@ Máquinas virtuais do Azure podem ser usadas de várias maneiras. Alguns exemplo
 * Datacenter estendido – as máquinas virtuais em uma rede virtual do Azure podem ser facilmente conectadas à rede de sua organização.
 O número de máquinas virtuais que o aplicativo usa pode ser escalado verticalmente e horizontalmente para atender às suas necessidades.
 
-O que é necessário considerar antes de criar uma máquina virtual?
+**O que é necessário considerar antes de criar uma máquina virtual?**
 
 Há sempre uma infinidade de considerações de design quando você cria uma infraestrutura de aplicativos no Azure. Estes aspectos de uma máquina virtual são importantes de se considerar antes de começar:
 
