@@ -480,8 +480,17 @@ Disponibilidade
 
 Há várias opções para gerenciar a disponibilidade de suas máquinas virtuais no Azure.
 
-As zonas de disponibilidade são zonas fisicamente separados dentro de uma região do Azure. As zonas de disponibilidade garantem a conectividade da máquina virtual a pelo menos uma instância em pelo menos 99,99% do tempo ao ter duas ou mais instâncias implantadas em duas ou mais Zonas de Disponibilidade na mesma região do Azure.
-Conjuntos de Dimensionamento de Máquinas Virtuais permitem criar e gerenciar um grupo de máquinas virtuais com balanceamento de carga. O número de instâncias de máquina virtual pode aumentar ou diminuir automaticamente em resposta à demanda ou a um agendamento definido. Os conjuntos de dimensionamento fornecem alta disponibilidade para seus aplicativos e permitem que você gerencie, configure e atualize muitas máquinas virtuais de forma centralizada. As máquinas virtuais em um conjunto de dimensionamento também podem ser implantadas em diversas zonas de disponibilidade, em uma única zona de disponibilidade ou regionalmente.
+As zonas de disponibilidade são zonas fisicamente separados dentro de uma região do Azure. 
+
+As zonas de disponibilidade garantem a conectividade da máquina virtual a pelo menos uma instância em pelo menos 99,99% do tempo ao ter duas ou mais instâncias implantadas em duas ou mais Zonas de Disponibilidade na mesma região do Azure.
+
+Conjuntos de Dimensionamento de Máquinas Virtuais permitem criar e gerenciar um grupo de máquinas virtuais com balanceamento de carga. 
+
+O número de instâncias de máquina virtual pode aumentar ou diminuir automaticamente em resposta à demanda ou a um agendamento definido. 
+
+Os conjuntos de dimensionamento fornecem alta disponibilidade para seus aplicativos e permitem que você gerencie, configure e atualize muitas máquinas virtuais de forma centralizada. 
+
+As máquinas virtuais em um conjunto de dimensionamento também podem ser implantadas em diversas zonas de disponibilidade, em uma única zona de disponibilidade ou regionalmente.
 
 
 ### Visão geral do Serviço de Aplicativos
@@ -492,42 +501,48 @@ O Serviço de Aplicativo agrega o poder do Microsoft Azure ao seu aplicativo, in
 
 Com o Serviço de Aplicativo, você paga pelos recursos de computação do Azure que usar. Os recursos de computação usados são determinados pelo Plano do Serviço de Aplicativo no qual os aplicativos são executados. Para obter mais informações, confira Visão geral dos Planos do Serviço de Aplicativo do Azure.
 
-Por que usar o Serviço de Aplicativo?
+**Por que usar o Serviço de Aplicativo?**
 
 O Serviço de Aplicativo do Azure é uma oferta de PaaS (plataforma como serviço) totalmente gerenciada para desenvolvedores. Veja alguns dos principais recursos do Serviço de Aplicativo:
 
-Variedade de linguagens e estruturas – O Serviço de Aplicativo têm suporte de primeira classe para ASP.NET, ASP.NET Core, Java, Node.js, PHP e Python. Você também pode executar o PowerShell e outros scripts ou executáveis como serviços em segundo plano.
+* Variedade de linguagens e estruturas – O Serviço de Aplicativo têm suporte de primeira classe para ASP.NET, ASP.NET Core, Java, Node.js, PHP e Python. Você também pode executar o PowerShell e outros scripts ou executáveis como serviços em segundo plano.
 Ambiente de produção gerenciado – o Serviço de Aplicativo automaticamente corrige e mantém as estruturas do sistema operacional e de idiomas para você. Dedique seu tempo a escrever aplicativos incríveis e deixe o Azure se preocupar com a plataforma.
 
-Transporte em contêineres e Docker – converta seu aplicativo para Docker e hospede um contêiner personalizado do Windows ou do Linux no Serviço de Aplicativo. Execute os contêineres sidecar da sua escolha. Migre suas habilidades do Docker diretamente para o Serviço de Aplicativo.
+* Transporte em contêineres e Docker – converta seu aplicativo para Docker e hospede um contêiner personalizado do Windows ou do Linux no Serviço de Aplicativo. Execute os contêineres sidecar da sua escolha. Migre suas habilidades do Docker diretamente para o Serviço de Aplicativo.
 
-Otimização de DevOps – configure a integração e implantação contínuas com o Azure DevOps, o GitHub, o BitBucket, o Hub do Docker ou o Registro de Contêiner do Azure. Promova atualizações por meio de ambientes de preparo e teste. Gerencie aplicativos no Serviço de Aplicativo usando o Azure PowerShell ou a CLI (interface de linha de comando de plataforma cruzada).
+* Otimização de DevOps – configure a integração e implantação contínuas com o Azure DevOps, o GitHub, o BitBucket, o Hub do Docker ou o Registro de Contêiner do Azure. Promova atualizações por meio de ambientes de preparo e teste. Gerencie aplicativos no Serviço de Aplicativo usando o Azure PowerShell ou a CLI (interface de linha de comando de plataforma cruzada).
 
-Escala global com alta disponibilidade - escale verticalmente ou horizontalmente de forma manual ou automática. Hospede os aplicativos em qualquer lugar na infraestrutura de datacenter global da Microsoft, e o SLA do Serviço de Aplicativo promete alta disponibilidade.
+* Escala global com alta disponibilidade - escale verticalmente ou horizontalmente de forma manual ou automática. Hospede os aplicativos em qualquer lugar na infraestrutura de datacenter global da Microsoft, e o SLA do Serviço de Aplicativo promete alta disponibilidade.
 
-Conexões com plataformas SaaS e dados locais – Escolha entre centenas de conectores para sistemas corporativos (como SAP), serviços SaaS (como Salesforce) e serviços de Internet (como Facebook). Acesse dados locais usando Conexões Híbridas e a Rede Virtual do Azure.
+* Conexões com plataformas SaaS e dados locais – Escolha entre centenas de conectores para sistemas corporativos (como SAP), serviços SaaS (como Salesforce) e serviços de Internet (como Facebook). Acesse dados locais usando Conexões Híbridas e a Rede Virtual do Azure.
 
-Segurança e conformidade - o Serviço de Aplicativo está em conformidade com ISO, SOC e PCI. Crie Restrições de endereço IP e identidades de serviço gerenciadas. Proteja-se contra apropriação de subdomínios.
+* Segurança e conformidade - o Serviço de Aplicativo está em conformidade com ISO, SOC e PCI. Crie Restrições de endereço IP e identidades de serviço gerenciadas. Proteja-se contra apropriação de subdomínios.
 
-Autenticação - Autenticar usuários usando o componente de autenticação interno. Autenticar usuários com Microsoft Entra ID, Google, Facebook, X ou contas Microsoft.
+* Autenticação - Autenticar usuários usando o componente de autenticação interno. Autenticar usuários com Microsoft Entra ID, Google, Facebook, X ou contas Microsoft.
 
-Modelos de aplicativos - escolha dentre uma lista abrangente de modelos de aplicativos no Azure Marketplace, como WordPress, Joomla e Drupal.
+* Modelos de aplicativos - escolha dentre uma lista abrangente de modelos de aplicativos no Azure Marketplace, como WordPress, Joomla e Drupal.
 
-Integração do Visual Studio e do Visual Studio Code – Ferramentas dedicadas no Visual Studio e no Visual Studio Code simplificam o trabalho de criar, implantar e depurar.
+* Integração do Visual Studio e do Visual Studio Code – Ferramentas dedicadas no Visual Studio e no Visual Studio Code simplificam o trabalho de criar, implantar e depurar.
 
-Integração de ferramentas Java – Desenvolva e implante no Azure sem deixar suas ferramentas de desenvolvimento favoritas, como Maven, Gradle, Visual Studio Code, IntelliJ e Eclipse.
+* Integração de ferramentas Java – Desenvolva e implante no Azure sem deixar suas ferramentas de desenvolvimento favoritas, como Maven, Gradle, Visual Studio Code, IntelliJ e Eclipse.
 
-Recursos móveis e de API – O Serviço de Aplicativo fornece suporte pronto para uso ao CORS para cenários de API RESTful e simplifica os cenários de aplicativos móveis permitindo autenticação, sincronização de dados offline, notificações por push e muito mais.
+* Recursos móveis e de API – O Serviço de Aplicativo fornece suporte pronto para uso ao CORS para cenários de API RESTful e simplifica os cenários de aplicativos móveis permitindo autenticação, sincronização de dados offline, notificações por push e muito mais.
 
-Código sem servidor – Execute um snippet de código ou um script sob demanda sem a necessidade de provisionar explicitamente ou gerenciar a infraestrutura, e pague somente pelo tempo de computação usado pelo seu código. (Consulte Azure Functions.)
+* Código sem servidor – Execute um snippet de código ou um script sob demanda sem a necessidade de provisionar explicitamente ou gerenciar a infraestrutura, e pague somente pelo tempo de computação usado pelo seu código. (Consulte Azure Functions.)
 
-Além do Serviço de Aplicativo, o Azure oferece outros serviços que podem ser usados para hospedar sites e aplicativos Web. Para a maioria dos cenários, o Serviço de Aplicativo é a melhor opção. Para uma arquitetura de microsserviço, considere o Azure Spring Apps e o Service Fabric. Se você precisar de mais controle sobre as VMs nas quais o seu código é executado, considere as Máquinas Virtuais do Azure. Para saber mais sobre como escolher entre esses serviços do Azure, confira Comparação entre o Serviço de Aplicativo do Azure, Máquinas Virtuais, Service Fabric e Serviços de Nuvem do Azure.
+Além do Serviço de Aplicativo, o Azure oferece outros serviços que podem ser usados para hospedar sites e aplicativos Web. 
 
-Serviço de Aplicativo no Linux
+Para a maioria dos cenários, o Serviço de Aplicativo é a melhor opção. Para uma arquitetura de microsserviço, considere o Azure Spring Apps e o Service Fabric. 
+
+Se você precisar de mais controle sobre as VMs nas quais o seu código é executado, considere as Máquinas Virtuais do Azure. 
+
+Para saber mais sobre como escolher entre esses serviços do Azure, confira Comparação entre o Serviço de Aplicativo do Azure, Máquinas Virtuais, Service Fabric e Serviços de Nuvem do Azure.
+
+**Serviço de Aplicativo no Linux**
 
 O Serviço de Aplicativo também pode hospedar aplicativos Web nativamente no Linux em pilhas de aplicativos compatíveis. Ele também pode executar contêineres personalizados do Linux (também conhecidos como Aplicativo Web para Contêineres).
 
-Linguagens e estruturas internas
+**Linguagens e estruturas internas**
 
 O Serviço de Aplicativo no Linux dá suporte a várias imagens internas específicas da linguagem. Basta implantar o código. As linguagens com suporte incluem: Node.js, Java (Tomcat, JBoss ou com um servidor Web inserido), PHP, Python e .NET Core. Execute az webapp list-runtimes --os linux para exibir as linguagens mais recentes e as versões com suporte. Se não houver suporte para o runtime de que o seu aplicativo precisa nas imagens internas, implante-o com um contêiner personalizado.
 
@@ -547,7 +562,11 @@ Quando implantados nas imagens internas, o código e o conteúdo recebem um volu
 
 **Ambiente do Serviço de Aplicativo**
 
-O Ambiente do Serviço de Aplicativo é um recurso do Serviço de Aplicativo do Azure que oferece um ambiente totalmente isolado e dedicado para executar aplicativos do Serviço de Aplicativo com segurança aprimorada em grande escala. Ao contrário da oferta do Serviço de Aplicativo, onde a infraestrutura de suporte é compartilhada, no Ambiente do Serviço de Aplicativo o poder de computação é dedicado a um único cliente. Para obter mais informações sobre as diferenças entre o Ambiente do Serviço de Aplicativo e o Serviço de Aplicativo, consulte a comparação.
+O Ambiente do Serviço de Aplicativo é um recurso do Serviço de Aplicativo do Azure que oferece um ambiente totalmente isolado e dedicado para executar aplicativos do Serviço de Aplicativo com segurança aprimorada em grande escala. 
+
+Ao contrário da oferta do Serviço de Aplicativo, onde a infraestrutura de suporte é compartilhada, no Ambiente do Serviço de Aplicativo o poder de computação é dedicado a um único cliente.
+
+Para obter mais informações sobre as diferenças entre o Ambiente do Serviço de Aplicativo e o Serviço de Aplicativo, consulte a comparação.
 
 ### O que são os serviços de IA do Azure?
 
@@ -586,7 +605,11 @@ Os serviços de IA do Azure a seguir estão agendados para desativação. Esses 
 
 Atualmente, os aplicativos precisam ser altamente responsivos e estar sempre online. Eles devem responder em tempo real a grandes alterações no uso no horário de pico, armazenar volumes de dados crescentes e disponibilizar esses dados aos usuários em milissegundos. Para obter baixa latência e alta disponibilidade, instâncias desses aplicativos precisam ser implantadas em datacenters próximos aos seus usuários.
 
-O surgimento de aplicativos com tecnologia de IA criou outra camada de complexidade, porque muitos desses aplicativos integram uma infinidade de armazenamentos de dados. Por exemplo, algumas organizações criaram aplicativos que se conectam simultaneamente ao MongoDB, Postgres, Redis e Gremlin. Esses bancos de dados diferem no fluxo de trabalho de implementação e nos desempenhos operacionais, representando complexidade extra para dimensionar aplicativos.
+O surgimento de aplicativos com tecnologia de IA criou outra camada de complexidade, porque muitos desses aplicativos integram uma infinidade de armazenamentos de dados. 
+
+Por exemplo, algumas organizações criaram aplicativos que se conectam simultaneamente ao MongoDB, Postgres, Redis e Gremlin. 
+
+Esses bancos de dados diferem no fluxo de trabalho de implementação e nos desempenhos operacionais, representando complexidade extra para dimensionar aplicativos.
 
 O Azure Cosmos DB simplifica e agiliza o desenvolvimento de aplicativos, sendo o único banco de dados para suas necessidades de dados operacionais, desde o cache distribuído replicado geograficamente até o armazenamento de backup para indexação de vetor e pesquisa. Ele fornece a infraestrutura de dados para aplicativos modernos, como Agente de IA, comércio digital, Internet das Coisas e gerenciamento de reservas. Ele acomoda todos os seus modelos de dados operacionais, incluindo relacional, documento, vetor, chave-valor, grafo e tabela.
 
@@ -678,7 +701,7 @@ Aproveite a criptografia de nível empresarial em repouso com chaves autogerenci
 
 O controle de acesso baseado em função do Azure mantém seus dados seguros e oferece controle refinado.
 
-Totalmente gerenciado e econômico
+**Totalmente gerenciado e econômico**
 
 Gerenciamento de banco de dados de ponta a ponta, com escala e sem servidor que corresponda ao seu aplicativo e às necessidades de TCO (custo total de propriedade).
 
