@@ -21,6 +21,7 @@ Welcome to the textos wiki!
     - [API](https://www.mercadopago.com.br/developers/pt/reference)
     - [Documentação](https://www.mercadopago.com.br/developers/pt/docs#online-payments)
     - [SDK](https://github.com/mercadopago/sdk-nodejs)
+    - [Resumo](https://github.com/seupaulao/textos/wiki/mercado-pago-certifica%C3%A7%C3%A3o-resumo)
   - Terraform
     - [Hashicorp](https://www.hashicorp.com/pt/certification)
   - QA
