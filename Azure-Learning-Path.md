@@ -11,7 +11,7 @@ A jornada padrão para a maioria dos profissionais é iniciada no nível básico
 Ideais para iniciantes ou profissionais de negócios.
 
 - AZ-900 (Azure Fundamentals): Conceitos básicos de nuvem e serviços do Azure.
-- AI-900 (AI Fundamentals): Conceitos básicos de inteligência artificial na nuvem.
+- AI-901 (AI Fundamentals): Conceitos básicos de inteligência artificial na nuvem.
 - DP-900 (Data Fundamentals): Fundamentos de dados no Azure.2. 
 
 **Nível Associado (Requisito de experiência prática)**
@@ -19,9 +19,6 @@ Ideais para iniciantes ou profissionais de negócios.
 Valida habilidades técnicas profundas na sua área de atuação.
 
 - AZ-104 (Azure Administrator): Focado em infraestrutura, governança e identidades. (É a base principal para cargos avançados).
-- AZ-204 (Azure Developer): Focado em desenvolvimento, criação e implantação de apps na nuvem.
-- DP-203 (Azure Data Engineer): Focado em design e implementação de soluções de dados.
-- AZ-500 (Azure Security Engineer): Focado em segurança, controle de acesso e proteção de dados.
 
 **Nível Especialista / Expert**
 
