@@ -48,7 +48,7 @@ curl -sL "https://raw.githubusercontent.com/stopwords-iso/stopwords-en/master/
 stopwords-en.txt" |
 > sort | tee stopwords | trim 20
 
-# top-words-1.sh
+### top-words-1.sh
 curl -sL "https://www.gutenberg.org/files/11/11-0.txt" |
 tr '[:upper:]' '[:lower:]' |
 grep -oE "[a-z\']{2,}" |
@@ -64,12 +64,14 @@ cp -v top-words-{1,2}.sh
 
 ### Step 4: Remove Fixed Input
 
-#!/usr/bin/env bash
+
+`#!/usr/bin/env bash`
 
 sed -i '2d' top-words-4.sh
 
 - o comando acima extrai a segunda linha do curl
 
+```
 # top-words-4.sh
 #!/usr/bin/env bash
 tr '[:upper:]' '[:lower:]' |
@@ -79,6 +81,7 @@ grep -Fvwf stopwords |
 uniq -c |
 sort -nr |
 head -n 10
+```
 
 - agora posso entrar assim:
 
@@ -92,6 +95,7 @@ cp -v top-words-{4,5}.sh
 
 ### Arguments - top-words-5.sh
 
+```
 #!/usr/bin/env bash
 
 NUM_WORDS="${1:-10}"
@@ -103,6 +107,7 @@ grep -Fvwf stopwords |
 uniq -c |
 sort -nr |
 head -n "${NUM_WORDS}"
+```
 
 curl -sL "https://www.gutenberg.org/files/11/11-0.txt" > alice.txt
 
@@ -122,6 +127,7 @@ curl "https://www.gutenberg.org/files/11/11-0.txt" | top-words 10
 
 top-words.py
 
+```
    1   │ #!/usr/bin/env python
    2   │ import re
    3   │ import sys
@@ -150,11 +156,11 @@ top-words.py
   25   │         n = 10
   26   │
   27   │     top_words(text, n)
+```
 
 top-word.R
 
-     │ File: top-words.R
-───────┼────────────────────────────────────────────────────────────────────────
+```
    1   │ #!/usr/bin/env Rscript
    2   │ n <- as.integer(commandArgs(trailingOnly = TRUE))
    3   │ if (length(n) == 0) n <- 10
@@ -173,6 +179,7 @@ top-word.R
   15   │ counts <- sort(table(words), decreasing = TRUE)
   16   │ cat(sprintf("%7d %s\n", counts[1:n], names(counts[1:n])), sep = "")
   17   │ close(f_text)
+```
 
 time < alice.txt top-words 5
 time < alice.txt top-words.py 5
