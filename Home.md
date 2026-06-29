@@ -36,6 +36,8 @@ Welcome to the textos wiki!
     - [sed](https://github.com/seupaulao/textos/wiki/sed%E2%80%90one%E2%80%90liners)
     - [awk](https://github.com/seupaulao/textos/wiki/awk%E2%80%90one%E2%80%90liners)
     - [reverse shell](https://github.com/seupaulao/textos/wiki/reverse_shell_oneliners)
+  - bionformatica tools
+    - [seqkit básico](https://github.com/seupaulao/textos/wiki/Seqkit-%E2%80%90-Basic)  
   - [básico curl](https://github.com/seupaulao/textos/wiki/curl%E2%80%90basico)
   - [MSSQL Injection Cheat Sheet](https://github.com/seupaulao/textos/wiki/MSSQL-Injection-Cheat-Sheet)
   - [básico qemu](https://github.com/seupaulao/textos/wiki/qemu%E2%80%90basico)
