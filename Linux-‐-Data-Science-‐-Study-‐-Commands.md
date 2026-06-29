@@ -306,10 +306,7 @@ echo 'hello world!' | tr '[a-z]' '[A-Z]'
 
 echo 'hello world!' | tr '[:lower:]' '[:upper:]'
 
-echo ' hello     world!' |
-> sed -re 's/hello/bye/' | 
-> sed -re 's/\s+/ /g' | 
-> sed -re 's/\s+//' 
+echo ' hello     world!' | sed -re 's/hello/bye/' | sed -re 's/\s+/ /g' | sed -re 's/\s+//' 
 
 ### csv
 
@@ -357,8 +354,7 @@ csvlook -I names.csv
 
 < names.csv cols -c first_name,last_name tr \",\" \" \" | header -r full_name,id,born | csvcut -c id,full_name,born | csvlook -I
 
-< names.csv csvsql --query "SELECT id, first_name || ' ' || last_name "\
-> "AS full_name, born FROM stdin" | csvlook -I
+< names.csv csvsql --query "SELECT id, first_name || ' ' || last_name " "AS full_name, born FROM stdin" | csvlook -I
 
 `Only csvsql is able to combine first_name and full_name:`
 
@@ -368,8 +364,7 @@ csvlook -I names.csv
 < names-comma.csv awk -F, 'BEGIN{OFS=","; print "id,full_name,born"} {if(NR >
 1) {print $1,$3" "$2,$4}}' | tail -n 1
 
-< names-comma.csv | cols -c first_name,last_name tr \",\" \" \" |
-> header -r full_name,id,born | csvcut -c id,full_name,born | tail -n 1
+< names-comma.csv | cols -c first_name,last_name tr \",\" \" \" | header -r full_name,id,born | csvcut -c id,full_name,born | tail -n 1
 
 < names-comma.csv csvsql --query "SELECT id, first_name || ' ' || last_name AS
  full_name, born FROM stdin" | tail -n 1
@@ -381,11 +376,9 @@ csvlook -I names.csv
 
 < tips.csv csvcut -c bill,tip | tee bills.csv | head -n 3 | csvlook
 
-< tips.csv csvcut -c day,time | tee datetime.csv |
-> head -n 3 | csvlook -I
+< tips.csv csvcut -c day,time | tee datetime.csv | head -n 3 | csvlook -I
 
-< tips.csv csvcut -c sex,smoker,size | tee customers.csv |
-> head -n 3 | csvlook
+< tips.csv csvcut -c sex,smoker,size | tee customers.csv | head -n 3 | csvlook
 
 paste -d, {bills,customers,datetime}.csv | head -n 3 | csvlook -I
 
@@ -396,9 +389,7 @@ csvlook irismeta.csv
 csvjoin -c species iris.csv irismeta.csv | csvcut -c sepal_length,sepal_width,
 species,usda_id | sed -n '1p;49,54p' | csvlook
 
-csvsql --query 'SELECT i.sepal_length, i.sepal_width, i.species, m.usda_id FRO
-M iris i JOIN irismeta m ON (i.species = m.species)' iris.csv irismeta.csv | sed
- -n '1p;49,54p' | csvlook
+csvsql --query 'SELECT i.sepal_length, i.sepal_width, i.species, m.usda_id FROM iris i JOIN irismeta m ON (i.species = m.species)' iris.csv irismeta.csv | sed -n '1p;49,54p' | csvlook
 
 ### trabalhando com xml/html e json
 
