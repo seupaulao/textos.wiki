@@ -1,9 +1,16 @@
 
 ## capitulo 01 02
 
+### ferramentas no docker 
 docker pull datasciencetoolbox/dsatcl2e
 
 docker run --rm -it datasciencetoolbox/dsatcl2e
+
+### dados
+
+https://www.datascienceatthecommandline.com/2e/data.zip
+
+### OSEMN Model
 
 OSEMN model for data science
 
@@ -410,6 +417,212 @@ jq . table.json | trim 20
 
 < table.json jq -r '.tbody.tr[1:][] | [.td[]["$t"]] | @csv' | header -a rank,country,border,surface,ratio > countries.csv
 
+## Capitulo 07 - Explorando Dados
 
+head -n 3 venture.csv | nl
 
+< venture.csv trim 5
 
+### util para inspecionar todos os dados
+
+less -S venture.csv   
+
+### features names
+
+< venture.csv head -n 1 | tr , '\n'
+
+csvcut -n venture.csv
+
+csvlook datatypes.csv
+
+csvsql datatypes.csv
+CREATE TABLE datatypes (
+        a DECIMAL NOT NULL,
+        b DECIMAL,
+        c BOOLEAN NOT NULL,
+        d VARCHAR NOT NULL,
+        e TIMESTAMP,
+        f DATE
+);
+
+csvsql venture.csv
+CREATE TABLE venture (
+        "FREQ" VARCHAR NOT NULL,
+        "TIME_FORMAT" VARCHAR NOT NULL,
+        "TIME_PERIOD" DECIMAL NOT NULL,
+        "EXPEND" VARCHAR NOT NULL,
+        "UNIT" VARCHAR NOT NULL,
+        "GEO" VARCHAR NOT NULL,
+        "OBS_STATUS" BOOLEAN,
+        "OBS_VALUE" DECIMAL NOT NULL,
+        "FREQ_DESC" VARCHAR NOT NULL,
+        "TIME_FORMAT_DESC" VARCHAR NOT NULL,
+        "TIME_PERIOD_DESC" VARCHAR NOT NULL,
+        "OBS_STATUS_DESC" VARCHAR NOT NULL,
+        "EXPEND_DESC" VARCHAR NOT NULL,
+        "UNIT_DESC" VARCHAR NOT NULL,
+        "GEO_DESC" VARCHAR NOT NULL
+);
+
+### Unique Identifiers, Continuous Variables, and Factors
+
+wc -l tips.csv
+245 tips.csv
+
+< tips.csv csvcut -c day | header -d | sort | uniq | wc -l
+4
+
+csvstat tips.csv --unique
+  1. bill: 229
+  2. tip: 123
+  3. sex: 2
+  4. smoker: 2
+  5. day: 4
+  6. time: 2
+  7. size: 6
+
+csvstat venture.csv --unique
+  1. FREQ: 1
+  2. TIME_FORMAT: 1
+  3. TIME_PERIOD: 9
+  4. EXPEND: 1
+  5. UNIT: 3
+  6. GEO: 20
+  7. OBS_STATUS: 1
+  8. OBS_VALUE: 286
+  9. FREQ_DESC: 1
+ 10. TIME_FORMAT_DESC: 1
+ 11. TIME_PERIOD_DESC: 9
+ 12. OBS_STATUS_DESC: 1
+ 13. EXPEND_DESC: 1
+ 14. UNIT_DESC: 3
+ 15. GEO_DESC: 20
+
+< venture.csv csvcut -C $( csvstat venture.csv --unique | grep ': 1$' | cut -d. -f 1 |  tr -d ' ' | paste -sd, ) | trim  
+
+### Estatistica descritiva
+
+csvstat venture.csv | trim 32
+
+**csvstats functions**
+
+--max (maximum)
+--min (minimum)
+--sum (sum)
+--mean (mean)
+--median (median)
+--stdev (standard deviation)
+--nulls (whether column contains nulls)
+--unique (unique values)
+--freq (frequent values)
+--len (maximum value length)
+
+csvstat venture.csv --freq | trim
+
+csvstat venture.csv -c 3,GEO
+
+csvstat venture.csv | tail -n 1
+
+xsv count venture.csv
+
+### R one-liners
+
+$ R --quiet
+
+> library(tidyverse)
+> df <- read_csv("tips.csv")
+> df <- mutate(df, percent = tip / bill * 100)  
+> write_csv(df, "percent.csv")                  
+> q("no")
+
+< percent.csv trim 5
+
+rush run -t 'mutate(df, percent = tip / bill * 100)' tips.csv > percent.csv
+
+rush run --help
+
+rush run -n --tidyverse 'mutate(df, percent = tip / bill * 100)' tips.csv
+
+$ < percent.csv rush run 'mean(df$percent)' -
+16.0802581722505
+ 
+$ < percent.csv rush run 'max(df$size)' -
+6
+ 
+$ < percent.csv rush run 'unique(df$time)' -
+Dinner
+Lunch
+ 
+$ < percent.csv rush run 'cor(df$bill, df$tip)' -
+0.675734109211365
+ 
+$ < percent.csv rush run 'df$tip' - | trim
+
+### visualizações
+
+rush plot --x bill --y tip --color size --facets '~day' tips.csv
+
+curl -s "https://iterm2.com/utilities/imgcat" > display && chmod u+x display
+
+servewd 9999
+
+pkill -f http.server
+
+rush run --library ggplot2 'ggplot(df, aes(x = bill, y = tip, color = size)) +
+ geom_point() + facet_wrap(~day)' tips.csv > tips.png
+
+rush plot --x bill --y tip --color size --facets '~day' tips.csv > tips.png
+
+R -q -e '?ggplot2::qplot' | trim 14
+
+rush plot --help
+
+**Bar charts**
+
+rush plot --x time tips.csv > plot-bar.png
+display plot-bar.png
+
+**Histogram**
+
+rush plot --x tip --fill time tips.csv
+
+!! > plot-histogram.png
+
+Isso acima é o mesmo q `rush plot --x tip --fill time tips.csv > plot-histogram.png`
+
+display !$
+
+Isso acima é o mesmo q `display plot-histogram.png`
+
+**Density Plot**
+
+rush plot --x tip --fill time --geom density tips.csv > plot-density.png
+
+**Happy Little Accidents**
+
+rush plot --x tip --y bill --color size --size day --geom path tips.csv > plot
+-accident.png
+
+**Scatter plots**
+
+rush plot --x bill --y tip --color time tips.csv > plot-scatter.png
+
+**Trend Lines**
+
+rush plot --x bill --y tip --color time --geom smooth tips.csv > plot-trend.png
+
+rush run --library ggplot2 'ggplot(df, aes(x = bill, y = tip, color = time)) + geom_point() + geom_smooth()' tips.csv > plot-trend-points.png
+
+display plot-trend-points.png
+
+**Box Plots**
+
+rush plot --x 'factor(size)' --y bill --geom boxplot tips.csv > plot-boxplot.png
+
+**Adicionando Rotulos**
+
+rush plot --x 'factor(size)' --y bill --geom violin --title 'Distribution of b
+ill amount per party size' --xlab 'Party size' --ylab 'Bill (USD)' tips.csv > pl
+ot-labels.png
+
+## Capítulo 08
