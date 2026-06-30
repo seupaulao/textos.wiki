@@ -436,6 +436,7 @@ csvcut -n venture.csv
 csvlook datatypes.csv
 
 csvsql datatypes.csv
+```
 CREATE TABLE datatypes (
         a DECIMAL NOT NULL,
         b DECIMAL,
@@ -444,8 +445,10 @@ CREATE TABLE datatypes (
         e TIMESTAMP,
         f DATE
 );
+```
 
 csvsql venture.csv
+```
 CREATE TABLE venture (
         "FREQ" VARCHAR NOT NULL,
         "TIME_FORMAT" VARCHAR NOT NULL,
@@ -463,6 +466,7 @@ CREATE TABLE venture (
         "UNIT_DESC" VARCHAR NOT NULL,
         "GEO_DESC" VARCHAR NOT NULL
 );
+```
 
 ### Unique Identifiers, Continuous Variables, and Factors
 
@@ -473,6 +477,7 @@ wc -l tips.csv
 4
 
 csvstat tips.csv --unique
+```
   1. bill: 229
   2. tip: 123
   3. sex: 2
@@ -480,8 +485,11 @@ csvstat tips.csv --unique
   5. day: 4
   6. time: 2
   7. size: 6
+```
 
 csvstat venture.csv --unique
+
+```
   1. FREQ: 1
   2. TIME_FORMAT: 1
   3. TIME_PERIOD: 9
@@ -497,6 +505,7 @@ csvstat venture.csv --unique
  13. EXPEND_DESC: 1
  14. UNIT_DESC: 3
  15. GEO_DESC: 20
+```
 
 < venture.csv csvcut -C $( csvstat venture.csv --unique | grep ': 1$' | cut -d. -f 1 |  tr -d ' ' | paste -sd, ) | trim  
 
@@ -506,6 +515,7 @@ csvstat venture.csv | trim 32
 
 **csvstats functions**
 
+```
 --max (maximum)
 --min (minimum)
 --sum (sum)
@@ -516,6 +526,7 @@ csvstat venture.csv | trim 32
 --unique (unique values)
 --freq (frequent values)
 --len (maximum value length)
+```
 
 csvstat venture.csv --freq | trim
 
@@ -529,11 +540,13 @@ xsv count venture.csv
 
 $ R --quiet
 
+```
 > library(tidyverse)
 > df <- read_csv("tips.csv")
 > df <- mutate(df, percent = tip / bill * 100)  
 > write_csv(df, "percent.csv")                  
 > q("no")
+```
 
 < percent.csv trim 5
 
