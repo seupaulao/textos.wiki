@@ -44,16 +44,6 @@ Welcome to the textos wiki!
     - [bandit](https://github.com/seupaulao/textos/wiki/bandit_overthewire_solutions)
     - [krypton](https://github.com/seupaulao/textos/wiki/overthewire-%E2%80%90-krpyton)
     - [natas](https://github.com/seupaulao/textos/wiki/Natas)
-- Bionformática 
-  - tools
-    - [seqkit básico](https://github.com/seupaulao/textos/wiki/Seqkit-%E2%80%90-Basic)  
-  - base de dados
-    - [mirBase](https://www.mirbase.org/download/)
-    - [Samples Genomics Data](https://42basepairs.com/browse/r2/genomics-data?file=reads_NA12878_R1.fastq.gz)
-    - [GenBank](https://www.ncbi.nlm.nih.gov/genbank/)
-    - [UniProt](https://www.uniprot.org/)
-    - [wwPDB](https://www.wwpdb.org/)
-    - [RCSB PDB](https://www.rcsb.org/)
 - Ciência de Dados
   - [revisão pandas](https://github.com/seupaulao/textos/wiki/pandas%E2%80%90revisao)
   - [Curso de R](https://github.com/seupaulao/textos/wiki/R_curso)
@@ -80,9 +70,19 @@ Welcome to the textos wiki!
 - NoSQL
   - [Redis Básico](https://github.com/seupaulao/textos/wiki/Redis-Basico)
   - [Valkey](https://github.com/seupaulao/textos/wiki/Iniciando-com-valkey)
-- Bioinformática
-  - [Sanbox Bioinformatica](https://sandbox.bio/)
-  - [Rosalind](https://rosalind.info/problems/locations/)
+- Bionformática 
+  - command line tools
+    - [seqkit básico](https://github.com/seupaulao/textos/wiki/Seqkit-%E2%80%90-Basic)  
+  - base de dados
+    - [mirBase](https://www.mirbase.org/download/)
+    - [Samples Genomics Data](https://42basepairs.com/browse/r2/genomics-data?file=reads_NA12878_R1.fastq.gz)
+    - [GenBank](https://www.ncbi.nlm.nih.gov/genbank/)
+    - [UniProt](https://www.uniprot.org/)
+    - [wwPDB](https://www.wwpdb.org/)
+    - [RCSB PDB](https://www.rcsb.org/)
+  - aprender e treinar
+    - [Sanbox Bioinformatica](https://sandbox.bio/)
+    - [Rosalind](https://rosalind.info/problems/locations/)
 - Outros
   - [Microcontroladores](https://github.com/seupaulao/textos/wiki/Microcontroladores)
   - [Sentry e Prometheus](https://github.com/seupaulao/textos/wiki/Sentry-e-Prometheus)
