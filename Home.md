@@ -42,6 +42,10 @@ Welcome to the textos wiki!
     - base de dados
       - [mirBase](https://www.mirbase.org/download/)
       - [Samples Genomics Data](https://42basepairs.com/browse/r2/genomics-data?file=reads_NA12878_R1.fastq.gz)
+      - [GenBank](https://www.ncbi.nlm.nih.gov/genbank/)
+      - [UniProt](https://www.uniprot.org/)
+      - [wwPDB](https://www.wwpdb.org/)
+      - [RCSB PDB](https://www.rcsb.org/)
   - [básico curl](https://github.com/seupaulao/textos/wiki/curl%E2%80%90basico)
   - [MSSQL Injection Cheat Sheet](https://github.com/seupaulao/textos/wiki/MSSQL-Injection-Cheat-Sheet)
   - [básico qemu](https://github.com/seupaulao/textos/wiki/qemu%E2%80%90basico)
