@@ -865,11 +865,21 @@ seq 5 | parallel -j0 "echo Hi {}"
 
 seq 5 | parallel -j200% "echo Hi {}"
 
-Por padrão, o comando `parallel` executa uma tarefa por núcleo de CPU. Você pode controlar o número de tarefas que serão executadas simultaneamente com a opção `jobs` ou `j`. Especificar um número significa que quantas tarefas serão executadas simultaneamente. Se você colocar um sinal de mais (+) antes do número, o comando `parallel` executará N tarefas mais o número de núcleos de CPU. Se você colocar um sinal de menos (-) antes do número, o comando `parallel` executará NM tarefas, onde N é o número de núcleos de CPU. 
+Por padrão, o comando `parallel` executa uma tarefa por núcleo de CPU. 
+Você pode controlar o número de tarefas que serão executadas simultaneamente com a opção `jobs` ou `j`. 
+Especificar um número significa que quantas tarefas serão executadas simultaneamente. 
+Se você colocar um sinal de mais (+) antes do número, o comando `parallel` executará N tarefas mais o número de núcleos de CPU. 
+Se você colocar um sinal de menos (-) antes do número, o comando `parallel` executará NM tarefas, 
+onde N é o número de núcleos de CPU. 
 
-Você também pode especificar uma porcentagem, sendo o padrão 100% do número de núcleos da CPU. O número ideal de tarefas a serem executadas simultaneamente depende dos comandos específicos que você está executando.
+Você também pode especificar uma porcentagem, sendo o padrão 100% do número de núcleos da CPU. 
+O número ideal de tarefas a serem executadas simultaneamente depende dos comandos específicos que você está executando.
 
-Se você especificar -j1, os comandos serão executados em série. Embora isso não faça jus ao nome da ferramenta, ainda tem suas utilidades. Por exemplo, quando você precisa acessar uma API que permite apenas uma conexão por vez. Se você especificar -j0, o comando `parallel` executará o máximo de tarefas possível em paralelo. Isso pode ser comparado ao seu loop com o caractere "&". Não é recomendável.
+Se você especificar -j1, os comandos serão executados em série. 
+Embora isso não faça jus ao nome da ferramenta, ainda tem suas utilidades. 
+Por exemplo, quando você precisa acessar uma API que permite apenas uma conexão por vez. 
+Se você especificar -j0, o comando `parallel` executará o máximo de tarefas possível em paralelo. 
+Isso pode ser comparado ao seu loop com o caractere "&". Não é recomendável.
 
 **logging e output**
 
@@ -1056,7 +1066,10 @@ $ ls *.json.gz |
 > "zcat {} | ./jq -r '.borough' | tr '[A-Z] ' '[a-z]_' | sort | uniq -c | awk '{
 print \$2\",\"\$1}' > {.}.csv"
 
-Se, durante esse processo, você executar o comando `ls` em uma das máquinas remotas, verá que o comando `parallel` de fato transfere (e limpa) o binário `jq`, os arquivos JSON e os arquivos CSV.
+Se, durante esse processo, você executar o comando `ls` 
+em uma das máquinas remotas, verá que o comando `parallel` 
+de fato transfere (e limpa) o binário `jq`, os arquivos JSON 
+e os arquivos CSV.
 
 $ ssh $(head -n 1 hostnames) ls
 
@@ -1091,4 +1104,8 @@ h ORDER BY count DESC' |
 │ bronx         │   200 │
 │ staten_island │    18 │
 ```
+
+## Capitulo 09 - Modelando
+
+
 
