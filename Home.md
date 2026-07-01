@@ -11,10 +11,6 @@ Welcome to the textos wiki!
   - Docker 
     - [DCA](https://store.mirantis.com/product/docker-certified-associate-dca/)
     - [Testes](https://www.udemy.com/course/docker-certified-associate-dca-practice-tests/?couponCode=MT260622G1)
-  - Google
-    - [Cloud Digital Leader](https://cloud.google.com/learn/certification/cloud-digital-leader?hl=pt-br)
-      - [Path Study](https://www.skills.google/paths/9?hl=pt-br)
-      - [Exame Pratica](https://docs.google.com/forms/d/e/1FAIpQLScLXz5OT4dQ4weY8pGa8_FucM1NQ7Dz_SDTBvtRN2Wlx7OAEQ/viewform?hl=pt-br)
   - Github
     - [Foundation](https://learn.github.com/certification/GHF)
   - Mercado Pago
@@ -22,8 +18,6 @@ Welcome to the textos wiki!
     - [Documentação](https://www.mercadopago.com.br/developers/pt/docs#online-payments)
     - [SDK](https://github.com/mercadopago/sdk-nodejs)
     - [Resumo](https://github.com/seupaulao/textos/wiki/mercado-pago-certifica%C3%A7%C3%A3o-resumo)
-  - Terraform
-    - [Hashicorp](https://www.hashicorp.com/pt/certification)
   - QA
     - [ISTQB](https://isqi.org/es/ISTQB-Certified-Tester-Foundation-Level-4.0-CTFL/CT-FL-4.1520)
 - Linux
