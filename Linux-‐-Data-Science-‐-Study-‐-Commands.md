@@ -638,4 +638,457 @@ rush plot --x 'factor(size)' --y bill --geom violin --title 'Distribution of b
 ill amount per party size' --xlab 'Party size' --ylab 'Bill (USD)' tips.csv > pl
 ot-labels.png
 
-## Capítulo 08
+## Capítulo 08 - Paralelismo
+
+echo "4^2" | bc
+16
+
+```
+for i in {0..100..2}  
+> do
+> echo "$i^2" | bc      
+> done | trim
+0
+4
+16
+36
+64
+100
+144
+196
+256
+324
+```
+
+**looping over lines**
+
+curl -s "https://randomuser.me/api/1.2/?results=5&seed=dsatcl2e" > users.json
+ 
+< users.json jq -r '.results[].email' > emails
+ 
+bat emails
+
+Você pode percorrer as linhas dos e-mails usando um loop while:
+
+```
+$ while read line                         ➊
+> do
+> echo "Sending invitation to ${line}."   ➋
+> done < emails                           ➌
+Sending invitation to selma.andersen@example.com.
+Sending invitation to kent.clark@example.com.
+Sending invitation to ditmar.niehaus@example.com.
+Sending invitation to benjamin.robinson@example.com.
+Sending invitation to paulo.muller@example.com.
+```
+
+```
+$ while read line; do echo "You typed: ${line}."; done < /dev/stdin
+one
+You typed: one.
+two
+You typed: two.
+three
+You typed: three.
+```
+
+**Loop em arquivos**
+
+```
+$ for chapter in /data/*
+> do
+> echo "Processing Chapter ${chapter}."
+> done
+Processing Chapter /data/ch02.
+Processing Chapter /data/ch03.
+Processing Chapter /data/ch04.
+Processing Chapter /data/ch05.
+Processing Chapter /data/ch06.
+Processing Chapter /data/ch07.
+Processing Chapter /data/ch08.
+Processing Chapter /data/ch09.
+Processing Chapter /data/ch10.
+Processing Chapter /data/csvconf.
+```
+Assim como na expansão de chaves, a expressão `/data/*` é primeiro expandida em uma lista pelo shell Z antes de ser processada pelo loop `for`. 
+
+Uma alternativa mais elaborada para listar arquivos é o `find98`, que: 
+
+- permite percorrer diretórios; 
+- possibilita buscas detalhadas em propriedades como tamanho, tempo de acesso e permissões; 
+- e lida com caracteres especiais como espaços e quebras de linha.
+
+Por exemplo, a seguinte invocação do comando find lista todos os arquivos localizados no diretório /data que possuem a extensão csv e são menores que 2 kilobytes
+
+```
+$ find /data -type f -name '*.csv' -size -2k
+/data/ch03/tmnt-basic.csv
+/data/ch03/tmnt-missing-newline.csv
+/data/ch03/tmnt-with-header.csv
+/data/ch05/irismeta.csv
+/data/ch05/names-comma.csv
+/data/ch05/names.csv
+/data/ch07/datatypes.csv
+```
+
+**Processamento Paralelo**
+
+Seja o arquivo `slow.sh`
+
+```shell
+    #!/bin/bash
+    echo "Starting job $1" | ts ➊
+    duration=$((1+RANDOM%5)) ➋
+    sleep $duration ➌
+    echo "Job $1 took ${duration} seconds" | ts
+```
+
+Um exemplo de uso:
+
+```
+$ for i in {A..C}; do
+> ./slow.sh $i & ➊
+> done
+[2] 386 ➋
+[3] 388
+[4] 391
+ 
+$ Dec 14 11:54:18 Starting job A
+Dec 14 11:54:18 Starting job B
+Dec 14 11:54:18 Starting job C
+Dec 14 11:54:20Dec 14 11:54:20 Job B took 2 seconds
+ Job C took 2 seconds
+ 
+[3]  - done       ./slow.sh $i
+$
+[4]  + done       ./slow.sh $i
+$ Dec 14 11:54:23 Job A took 5 seconds
+ 
+[2]  + done       ./slow.sh $i
+$
+```
+
+### introdução ao GNU Parallel
+
+Permita-me apresentar o `parallel`, uma ferramenta de linha de comando que permite paralelizar e distribuir comandos e pipelines. A grande vantagem dessa ferramenta é que as ferramentas existentes podem ser usadas sem qualquer modificação.
+
+Tenha em mente que existem duas ferramentas de linha de comando com o nome parallel. Se você estiver usando a imagem do Docker, já tem a versão correta instalada. Caso contrário, você pode verificar se possui a versão correta executando parallel --version. O resultado deve ser “GNU parallel”.
+
+```shell
+$ seq 0 2 100 | parallel "echo {}^2 | bc" | trim
+0
+16
+4
+36
+64
+100
+144
+196
+324
+400
+… with 41 more lines
+```
+
+```
+
+$ parallel --jobs 2 ./slow.sh ::: {A..C}
+Dec 14 11:54:28 Starting job B
+Dec 14 11:54:31 Job B took 3 seconds
+Dec 14 11:54:28 Starting job A
+Dec 14 11:54:33 Job A took 5 seconds
+Dec 14 11:54:32 Starting job C
+Dec 14 11:54:37 Job C took 5 seconds
+
+```
+
+Aqui, usando a opção `--jobs`, especifico que o `parallel` pode executar no máximo duas tarefas simultaneamente. Os argumentos para `slow.sh` são especificados como um argumento em vez de serem inseridos via entrada padrão.
+
+
+```
+$ seq 3 | parallel cowsay
+ 
+ ___
+< 1 >
+ ---
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+ ___
+< 2 >
+ ---
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+ ___
+< 3 >
+ ---
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+```
+
+o comando acima é o mesmo q:
+
+```
+$ cowsay 1 > /dev/null ➊
+ 
+$ cowsay 2 > /dev/null
+ 
+$ cowsay 3 > /dev/null
+```
+
+seq 3 | parallel cowsay {} > /dev/null
+
+```
+$ find /data/ch03 -type f | parallel echo '{#}\) \"{}\" has basename \"{/}\"' ➊
+1) "/data/ch03/tmnt-basic.csv" has basename "tmnt-basic.csv"
+2) "/data/ch03/logs.tar.gz" has basename "logs.tar.gz"
+3) "/data/ch03/tmnt-missing-newline.csv" has basename "tmnt-missing-newline.csv"
+4) "/data/ch03/r-datasets.db" has basename "r-datasets.db"
+5) "/data/ch03/top2000.xlsx" has basename "top2000.xlsx"
+6) "/data/ch03/tmnt-with-header.csv" has basename "tmnt-with-header.csv"
+```
+
+< input.csv parallel --colsep , "mv {2} {1}" > /dev/null
+
+< input.csv parallel -C, --header : "invite {name} {email}"
+
+**controlando o numero de jobs concorrentes**
+
+seq 5 | parallel -j0 "echo Hi {}"
+
+seq 5 | parallel -j200% "echo Hi {}"
+
+Por padrão, o comando `parallel` executa uma tarefa por núcleo de CPU. Você pode controlar o número de tarefas que serão executadas simultaneamente com a opção `jobs` ou `j`. Especificar um número significa que quantas tarefas serão executadas simultaneamente. Se você colocar um sinal de mais (+) antes do número, o comando `parallel` executará N tarefas mais o número de núcleos de CPU. Se você colocar um sinal de menos (-) antes do número, o comando `parallel` executará NM tarefas, onde N é o número de núcleos de CPU. 
+
+Você também pode especificar uma porcentagem, sendo o padrão 100% do número de núcleos da CPU. O número ideal de tarefas a serem executadas simultaneamente depende dos comandos específicos que você está executando.
+
+Se você especificar -j1, os comandos serão executados em série. Embora isso não faça jus ao nome da ferramenta, ainda tem suas utilidades. Por exemplo, quando você precisa acessar uma API que permite apenas uma conexão por vez. Se você especificar -j0, o comando `parallel` executará o máximo de tarefas possível em paralelo. Isso pode ser comparado ao seu loop com o caractere "&". Não é recomendável.
+
+**logging e output**
+
+seq 5 | parallel "echo \"Hi {}\" > hi-{}.txt"
+
+seq 5 | parallel "echo Hi {}" >> one-big-file.txt
+
+seq 10 | parallel --results outdir "curl 'https://anapioficeandfire.com/api/characters/{}' | jq -r '.aliases[0]'" 2>/dev/null 1>&2
+
+```
+$ seq 5 | parallel --tag "echo 'sqrt({})' | bc -l"
+1       1
+3       1.73205080756887729352
+4       2.00000000000000000000
+2       1.41421356237309504880
+5       2.23606797749978969640
+ 
+$ parallel --tag --keep-order "echo '{1}*{2}' | bc -l" ::: 3 4 ::: 5 6 7
+3 5     15
+3 6     18
+3 7     21
+4 5     20
+4 6     24
+4 7     28
+```
+
+**Criando parallel tools**
+
+seja `pbc.sh`
+
+```bash
+#!/bin/bash
+# pbc: parallel bc. First column of input CSV is mapped to {1}, second to {2}, and so forth.
+# Example usage: paste -d, <(seq 100) <(seq 100 -1 1) | ./pbc 'sqrt({1}  │ *{2})'
+# Dependency: GNU parallel
+# Author: http://jeroenjanssens.com
+parallel -C, -k -j100% "echo '$1' | bc -l"
+```
+
+```
+$ seq 100 | pbc '{1}^2' | trim
+1
+4
+9
+16
+25
+36
+49
+64
+81
+100
+… with 90 more lines
+ 
+$ paste -d, <(seq 4) <(seq 4) <(seq 4) | pbc 'sqrt({1}+{2})^{3}'
+1.41421356237309504880
+4.00000000000000000000
+14.69693845669906858905
+63.99999999999999999969
+```
+
+**Processamento distribuido**
+
+aws ec2 describe-instances | jq '.Reservations[].Instances[] | {public_dns: .PublicDnsName, state: .State.Name}'
+
+aws ec2 describe-instances | jq -r '.Reservations[].Instances[] | select(.State.Name=="running") | .PublicDnsName' | tee hostnames
+ec2-54-88-122-140.compute-1.amazonaws.com
+ec2-54-88-89-208.compute-1.amazonaws.com
+
+**rodando comandos em maquinas remotas**
+
+$ parallel --nonall --sshloginfile hostnames hostname
+ip-172-31-23-204
+ip-172-31-23-205
+
+$ parallel --nonall --sshlogin : hostname
+data-science-toolbox
+
+```
+$ seq 2 | parallel --slf hostnames echo 2>&1
+bash: parallel: command not found
+parallel: Warning: Could not figure out number of cpus on ec2-54-88-122-140.comp
+ute-1.amazonaws.com (). Using 1.
+1
+2
+```
+
+parallel --nonall --slf hostnames "sudo apt-get install -y parallel"
+
+```
+eq 1000 | parallel -N100 --pipe --slf hostnames "(hostname; wc -l) | paste -s
+d:"
+ip-172-31-23-204:100
+ip-172-31-23-205:100
+ip-172-31-23-205:100
+ip-172-31-23-204:100
+ip-172-31-23-205:100
+ip-172-31-23-204:100
+ip-172-31-23-205:100
+ip-172-31-23-204:100
+ip-172-31-23-205:100
+ip-172-31-23-204:100
+```
+
+```
+$ seq 1000 | parallel -N100 --pipe --slf hostnames "paste -sd+ | bc" | paste -sd
+500500
+
+$ seq 1000 | paste -sd+ | bc
+500500
+```
+
+```
+$ echo '#!/usr/bin/env bash' > add
+ 
+$ echo 'paste -sd+ | bc' >> add
+ 
+$ bat add
+───────┬────────────────────────────────────────────────────────────────────────
+       │ File: add
+───────┼────────────────────────────────────────────────────────────────────────
+   1   │ #!/usr/bin/env bash
+   2   │ paste -sd+ | bc
+───────┴────────────────────────────────────────────────────────────────────────
+ 
+$ chmod u+x add
+ 
+$ seq 1000 | ./add
+500500
+```
+
+seq 1000 | parallel -N100 --basefile add --pipe --slf hostnames './add' | ./add
+
+** processando arquivos em maquinas remotas **
+
+seq 0 100 900 | parallel  "curl -sL 'http://data.cityofnewyork.us/resource/erm2-nwe9.json?\$limit=100&\$offset={}' | jq -c '.[]' | gzip > nyc-{#}.json.gz"
+
+```
+$ zcat nyc-1.json.gz | trim
+{"unique_key":"52779474","created_date":"2021-12-13T02:10:31.000","agency":"NYP…
+{"unique_key":"52776058","created_date":"2021-12-13T02:09:50.000","agency":"NYP…
+{"unique_key":"52775678","created_date":"2021-12-13T02:08:53.000","agency":"NYP…
+{"unique_key":"52782776","created_date":"2021-12-13T02:07:37.000","closed_date"…
+{"unique_key":"52778629","created_date":"2021-12-13T02:07:32.000","agency":"NYP…
+{"unique_key":"52776019","created_date":"2021-12-13T02:07:23.000","agency":"NYP…
+{"unique_key":"52776002","created_date":"2021-12-13T02:04:07.000","agency":"NYP…
+{"unique_key":"52775975","created_date":"2021-12-13T02:02:46.000","agency":"NYP…
+{"unique_key":"52776757","created_date":"2021-12-13T02:01:36.000","agency":"NYP…
+{"unique_key":"52780492","created_date":"2021-12-13T02:01:35.000","agency":"NYP…
+… with 90 more lines
+```
+
+```
+$ zcat nyc-1.json.gz | head -n 1
+{"unique_key":"52779474","created_date":"2021-12-13T02:10:31.000","agency":"NYPD
+","agency_name":"New York City Police Department","complaint_type":"Encampment",
+"descriptor":"N/A","location_type":"Subway","status":"In Progress","community_bo
+ard":"Unspecified QUEENS","borough":"QUEENS","x_coordinate_state_plane":"1039396
+","y_coordinate_state_plane":"195150","open_data_channel_type":"MOBILE","park_fa
+cility_name":"Unspecified","park_borough":"QUEENS","bridge_highway_name":"E","br
+idge_highway_segment":"Mezzanine","latitude":"40.702146602995356","longitude":"-
+73.80111202259863","location":{"latitude":"40.702146602995356","longitude":"-73.
+80111202259863","human_address":"{\"address\": \"\", \"city\": \"\", \"state\":
+\"\", \"zip\": \"\"}"},":@computed_region_efsh_h5xi":"24340",":@computed_region_
+f5dn_yrer":"41",":@computed_region_yeji_bk3q":"3",":@computed_region_92fq_4b7q":
+"6",":@computed_region_sbqj_enih":"61"}
+
+
+$ zcat nyc*json.gz | 
+> jq -r '.borough' | tr '[A-Z] ' '[a-z]_' | sort | uniq -c | sort -nr | awk '{print $2","$1}' | header -a borough,count | 
+> csvlook
+│ borough       │ count │
+├───────────────┼───────┤
+│ brooklyn      │   285 │
+│ queens        │   271 │
+│ manhattan     │   226 │
+│ bronx         │   200 │
+│ staten_island │    18 │
+
+
+$ ls *.json.gz | 
+> parallel -v --basefile jq \ 
+> --trc {.}.csv \ 
+> --slf hostnames \ 
+> "zcat {} | ./jq -r '.borough' | tr '[A-Z] ' '[a-z]_' | sort | uniq -c | awk '{
+print \$2\",\"\$1}' > {.}.csv"
+
+Se, durante esse processo, você executar o comando `ls` em uma das máquinas remotas, verá que o comando `parallel` de fato transfere (e limpa) o binário `jq`, os arquivos JSON e os arquivos CSV.
+
+$ ssh $(head -n 1 hostnames) ls
+
+> cat nyc-1.json.csv
+bronx,3
+brooklyn,5
+manhattan,24
+queens,3
+staten_island,2
+
+$ cat nyc*csv | header -a borough,count |
+> rush run -t 'group_by(df, borough) %>% summarize(count = sum(count))' - |
+> csvsort -rc count | csvlook
+│ borough       │ count │
+├───────────────┼───────┤
+│ brooklyn      │   285 │
+│ queens        │   271 │
+│ manhattan     │   226 │
+│ bronx         │   200 │
+│ staten_island │    18 │
+
+
+$ cat nyc*csv | header -a borough,count |
+> csvsql --query 'SELECT borough, SUM(count) AS count FROM stdin GROUP BY boroug
+h ORDER BY count DESC' |
+> csvlook
+│ borough       │ count │
+├───────────────┼───────┤
+│ brooklyn      │   285 │
+│ queens        │   271 │
+│ manhattan     │   226 │
+│ bronx         │   200 │
+│ staten_island │    18 │
+```
+
