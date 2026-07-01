@@ -1107,5 +1107,437 @@ h ORDER BY count DESC' |
 
 ## Capitulo 09 - Modelando
 
+Abordaremos:
 
+- redução de dimensionalidade - usando `tapkee`
+- regressão 
+- classificação
+
+- prevendo a qualidade de vinhos com `vw`
+- classificando vinhos tinto e branco com `skll`
+
+parallel "curl -sL http://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-{}.csv > wine-{}.csv" ::: red white
+
+O triplo ':' é apenas outra forma de passar dados para `parallel`
+
+cp /data/.cache/wine-*.csv .
+
+```
+$ < wine-red.csv nl | ➊
+> fold | ➋
+> trim
+     1  "fixed acidity";"volatile acidity";"citric acid";"residual sugar";"chlor
+ides";"free sulfur dioxide";"total sulfur dioxide";"density";"pH";"sulphates";"a
+lcohol";"quality"
+     2  7.4;0.7;0;1.9;0.076;11;34;0.9978;3.51;0.56;9.4;5
+     3  7.8;0.88;0;2.6;0.098;25;67;0.9968;3.2;0.68;9.8;5
+     4  7.8;0.76;0.04;2.3;0.092;15;54;0.997;3.26;0.65;9.8;5
+     5  11.2;0.28;0.56;1.9;0.075;17;60;0.998;3.16;0.58;9.8;6
+     6  7.4;0.7;0;1.9;0.076;11;34;0.9978;3.51;0.56;9.4;5
+     7  7.4;0.66;0;1.8;0.075;13;40;0.9978;3.51;0.56;9.4;5
+     8  7.9;0.6;0.06;1.6;0.069;15;59;0.9964;3.3;0.46;9.4;5
+… with 1592 more lines
+ 
+$ < wine-white.csv nl | fold | trim
+     1  "fixed acidity";"volatile acidity";"citric acid";"residual sugar";"chlor
+ides";"free sulfur dioxide";"total sulfur dioxide";"density";"pH";"sulphates";"a
+lcohol";"quality"
+     2  7;0.27;0.36;20.7;0.045;45;170;1.001;3;0.45;8.8;6
+     3  6.3;0.3;0.34;1.6;0.049;14;132;0.994;3.3;0.49;9.5;6
+     4  8.1;0.28;0.4;6.9;0.05;30;97;0.9951;3.26;0.44;10.1;6
+     5  7.2;0.23;0.32;8.5;0.058;47;186;0.9956;3.19;0.4;9.9;6
+     6  7.2;0.23;0.32;8.5;0.058;47;186;0.9956;3.19;0.4;9.9;6
+     7  8.1;0.28;0.4;6.9;0.05;30;97;0.9951;3.26;0.44;10.1;6
+     8  6.2;0.32;0.16;7;0.045;30;136;0.9949;3.18;0.47;9.6;6
+… with 4891 more lines
+ 
+$ wc -l wine-{red,white}.csv
+  1600 wine-red.csv
+  4899 wine-white.csv
+  6499 total
+```
+
+for COLOR in red white; do
+< wine-$COLOR.csv tr '[A-Z]; ' '[a-z],_' | tr -d \" > wine-${COLOR}-clean.csv
+done
+
+csvstack -g red,white -n type wine-{red,white}-clean.csv | xsv select 2-,1 > wine.csv 
+
+```
+$ csvstat wine.csv --nulls
+  1. fixed_acidity: False
+  2. volatile_acidity: False
+  3. citric_acid: False
+  4. residual_sugar: False
+  5. chlorides: False
+  6. free_sulfur_dioxide: False
+  7. total_sulfur_dioxide: False
+  8. density: False
+  9. ph: False
+ 10. sulphates: False
+ 11. alcohol: False
+ 12. quality: False
+ 13. type: False
+
+
+$ rush run -t 'ggplot(df, aes(x = quality, fill = type)) + geom_density(adjust = 3, alpha = 0.5)' wine.csv > wine-quality.png
+ 
+$ display wine-quality.png
+
+$ rush plot --x alcohol --y quality --color type --geom smooth wine.csv > wine-alcohol-vs-quality.png
+ 
+$ display wine-alcohol-vs-quality.png
+
+```
+
+**Usando tapkee para dimensionalidade reduzida**
+
+O objetivo da redução de dimensionalidade é mapear pontos de dados de alta dimensão em um mapeamento de menor dimensão. O desafio é manter pontos de dados semelhantes próximos uns dos outros no mapeamento de menor dimensão.
+
+A redução de dimensionalidade é frequentemente considerada parte da exploração. É útil quando há muitas características para serem plotadas. Você poderia criar uma matriz de dispersão, mas isso mostraria apenas duas características por vez. Também é útil como uma etapa de pré-processamento para outros algoritmos de aprendizado de máquina.
+
+A maioria dos algoritmos de redução de dimensionalidade não são supervisionados. Isso significa que eles não utilizam os rótulos dos pontos de dados para construir o mapeamento de menor dimensionalidade.
+
+```
+$ rush run --tidyverse --output wine-scaled.csv \
+> 'select(df, -type) %>% ➊
+> scale() %>% ➋
+> as_tibble() %>% ➌
+> mutate(type = df$type)' wine.csv ➍
+ 
+$ csvlook wine-scaled.csv
+│ fixed_acidity │ volatile_acidity │ citric_acid │ residual_sugar │ chlorides │…
+├───────────────┼──────────────────┼─────────────┼────────────────┼───────────┤…
+│        0.142… │           2.189… │     -2.193… │        -0.745… │    …
+│        0.451… │           3.282… │     -2.193… │        -0.598… │    …
+│        0.451… │           2.553… │     -1.917… │        -0.661… │    …
+│        3.074… │          -0.362… │      1.661… │        -0.745… │    …
+│        0.142… │           2.189… │     -2.193… │        -0.745… │    …
+│        0.142… │           1.946… │     -2.193… │        -0.766… │    …
+│        0.528… │           1.581… │     -1.780… │        -0.808… │    …
+│        0.065… │           1.885… │     -2.193… │        -0.892… │    …
+… with 6489 more lines
+```
+
+Agora aplicamos técnicas de redução de dimensionalidade e visualizamos o mapeamento usando o Rio-scatter:
+
+```
+$ xsv select '!type' wine-scaled.csv | header -d | 
+> tapkee --method pca | tee wine-pca.txt | trim
+-0.568882,3.34818
+-1.19724,3.22835
+-0.952507,3.23722
+-1.60046,1.67243
+-0.568882,3.34818
+-0.556231,3.15199
+-0.53894,2.28288
+1.104,2.56479
+0.231315,2.86763
+-1.18363,1.81641
+… with 6487 more lines
+
+
+$ < wine-pca.txt header -a pc1,pc2 | paste -d, - <(xsv select type wine-scaled.csv) | 
+> tee wine-pca.csv | csvlook
+│      pc1 │     pc2 │ type  │
+├──────────┼─────────┼───────┤
+│  -0.569… │  3.348… │ red   │
+│  -1.197… │  3.228… │ red   │
+│  -0.953… │  3.237… │ red   │
+│  -1.600… │  1.672… │ red   │
+│  -0.569… │  3.348… │ red   │
+│  -0.556… │  3.152… │ red   │
+│  -0.539… │  2.283… │ red   │
+│   1.104… │  2.565… │ red   │
+… with 6489 more lines
+
+
+
+$ rush plot --x pc1 --y pc2 --color type --shape type wine-pca.csv > wine-pca.png
+ 
+$ display wine-pca.png
+
+```
+
+Vamos realizar o t-SNE com a mesma abordagem.
+
+```
+$ xsv select '!type' wine-scaled.csv | header -d | 
+> tapkee --method t-sne | header -a x,y | 
+> paste -d, - <(xsv select type wine-scaled.csv) | 
+> rush plot --x x --y y --color type --shape type > wine-tsne.png ➏
+
+$ display wine-tsne.png
+```
+
+**Regressão com VW - Vowpal Wabbit**
+
+**preparando os dados** 
+
+```
+$ csv2vw wine-white-clean.csv --label quality | trim
+6 | alcohol:8.8 chlorides:0.045 citric_acid:0.36 density:1.001 fixed_acidity:7 …
+6 | alcohol:9.5 chlorides:0.049 citric_acid:0.34 density:0.994 fixed_acidity:6.…
+6 | alcohol:10.1 chlorides:0.05 citric_acid:0.4 density:0.9951 fixed_acidity:8.…
+6 | alcohol:9.9 chlorides:0.058 citric_acid:0.32 density:0.9956 fixed_acidity:7…
+6 | alcohol:9.9 chlorides:0.058 citric_acid:0.32 density:0.9956 fixed_acidity:7…
+6 | alcohol:10.1 chlorides:0.05 citric_acid:0.4 density:0.9951 fixed_acidity:8.…
+6 | alcohol:9.6 chlorides:0.045 citric_acid:0.16 density:0.9949 fixed_acidity:6…
+6 | alcohol:8.8 chlorides:0.045 citric_acid:0.36 density:1.001 fixed_acidity:7 …
+6 | alcohol:9.5 chlorides:0.049 citric_acid:0.34 density:0.994 fixed_acidity:6.…
+6 | alcohol:11 chlorides:0.044 citric_acid:0.43 density:0.9938 fixed_acidity:8.…
+… with 4888 more lines
+
+$ csv2vw wine-white-clean.csv --label quality | shuf | split -d -n r/5 - wine-part-
+ 
+$ wc -l wine-part-*
+   980 wine-part-00
+   980 wine-part-01
+   980 wine-part-02
+   979 wine-part-03
+   979 wine-part-04
+  4898 total
+
+$ mv wine-part-00 wine-test.vw
+ 
+$ cat wine-part-* > wine-train.vw
+ 
+$ rm wine-part-*
+ 
+$ wc -l wine-*.vw
+   980 wine-test.vw
+  3918 wine-train.vw
+  4898 total
+```
+
+**treinando o modelo**
+
+```
+$ vw \
+> --data wine-train.vw --final_regressor wine.model --passes 10 --cache_file wine.cache \ 
+> --nn 3 --quadratic :: --l2 0.000005 --bit_precision 25 
+```
+
+**testando o modelo**
+
+```
+$ vw --data wine-test.vw --initial_regressor wine.model --testonly --predictions predictions > --quiet 
+ 
+$ bat predictions | trim
+6.702528
+6.537283
+5.633761
+6.569905
+5.934127
+5.485150
+5.768181
+6.452881
+4.978302
+5.834136
+… with 970 more lines
+```
+
+```
+$ paste -d, predictions <(cut -d '|' -f 1 wine-test.vw) | tee results.csv |
+> awk -F, '{E+=sqrt(($1-$2)^2)} END {print "MAE: " E/NR}' | cowsay 
+ _______________
+< MAE: 0.586385 >
+ ---------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+$ < results.csv header -a "predicted,observed" > rush plot --x observed --y predicted --geom jitter > wine-regression.png
+ 
+$ display wine-regression.png
+
+$ vw -d wine-train.vw -f wine2.model --quiet 
+ 
+$ vw -data wine-test.vw -i wine2.model -t -p predictions --quiet 
+ 
+$ paste -d, predictions <(cut -d '|' -f 1 wine-test.vw) | awk -F, '{E+=sqrt(($1-$2)^2)} END {print "MAE: " E/NR}'
+MAE: 0.61905
+
+```
+
+**classificação com scikit learn laboratory**
+
+```
+$ alias skll=run_experiment
+ 
+$ skll
+usage: run_experiment [-h] [-a NUM_FEATURES] [-A] [-k] [-l] [-m MACHINES]
+                      [-q QUEUE] [-r] [-v] [--version]
+                      config_file [config_file ...]
+run_experiment: error: the following arguments are required: config_file
+```
+
+Espera-se que os conjuntos de dados de treinamento e teste tenham os mesmos nomes de arquivo, localizados em diretórios separados.
+
+Como as previsões não estão necessariamente na mesma ordem do conjunto de dados original, adicionei uma coluna, `id`, que contém um identificador único para que eu possa associar as previsões aos pontos de dados corretos. Vamos criar um conjunto de dados balanceado.
+
+```
+$ NUM_RED="$(< wine-red-clean.csv wc -l)" 
+ 
+$ csvstack -n type -g red,white >  wine-red-clean.csv <(< wine-white-clean.csv body shuf | head -n $NUM_RED) |
+> body shuf | nl -s, -w1 -v0 | sed '1s/0,/id,/' | tee wine-balanced.csv | csvlook
+│    id │ type  │ fixed_acidity │ volatile_acidity │ citric_acid │ residual_sug…
+├───────┼───────┼───────────────┼──────────────────┼─────────────┼─────────────…
+│     1 │ white │          7.30 │            0.300 │        0.42 │           7.…
+│     2 │ white │          6.90 │            0.210 │        0.81 │           1.…
+│     3 │ red   │          7.80 │            0.760 │        0.04 │           2.…
+│     4 │ red   │          7.90 │            0.300 │        0.68 │           8.…
+│     5 │ red   │          8.80 │            0.470 │        0.49 │           2.…
+│     6 │ white │          6.40 │            0.150 │        0.29 │           1.…
+│     7 │ white │          7.80 │            0.210 │        0.34 │          11.…
+│     8 │ white │          7.00 │            0.130 │        0.37 │          12.…
+… with 3190 more lines
+```
+
+Divindo o dataset entre treino e teste:
+
+```
+$ mkdir -p {train,test}
+ 
+$ HEADER="$(< wine-balanced.csv header)"
+
+$ < wine-balanced.csv header -d | shuf | split -d -n r/5 - wine-part-
+ 
+$ wc -l wine-part-*
+   640 wine-part-00
+   640 wine-part-01
+   640 wine-part-02
+   639 wine-part-03
+   639 wine-part-04
+  3198 total
+ 
+$ cat wine-part-00 | header -a $HEADER > test/features.csv && rm wine-part-00
+ 
+$ cat wine-part-* | header -a $HEADER > train/features.csv && rm wine-part-*
+ 
+$ wc -l t*/features.csv
+   641 test/features.csv
+  2559 train/features.csv
+  3200 total
+```
+
+**rodando o experimento**
+
+Considere o arquivo `classify.cfg`:
+
+```bash
+1   │ [General]
+   2   │ experiment_name = wine
+   3   │ task = evaluate
+   4   │
+   5   │ [Input]
+   6   │ train_directory = train
+   7   │ test_directory = test
+   8   │ featuresets = [["features"]]
+   9   │ feature_scaling = both
+  10   │ label_col = type
+  11   │ id_col = id
+  12   │ shuffle = true
+  13   │ learners = ["KNeighborsClassifier", "LogisticRegression", "DecisionTree
+       │ Classifier", "RandomForestClassifier"]
+  14   │ suffix = .csv
+  15   │
+  16   │ [Tuning]
+  17   │ grid_search = false
+  18   │ objectives = ["neg_mean_squared_error"]
+  19   │ param_grids = [{}, {}, {}, {}]
+  20   │
+  21   │ [Output]
+  22   │ logs = output
+  23   │ results = output
+  24   │ predictions = output
+  25   │ models = output
+```
+
+skll -l classify.cfg 2>/dev/null
+
+**Analisando [Parsing] os resultados**
+
+```
+$ ls -1 output
+wine_features_DecisionTreeClassifier.log
+wine_features_DecisionTreeClassifier.model
+wine_features_DecisionTreeClassifier_predictions.tsv
+wine_features_DecisionTreeClassifier.results
+wine_features_DecisionTreeClassifier.results.json
+wine_features_KNeighborsClassifier.log
+wine_features_KNeighborsClassifier.model
+wine_features_KNeighborsClassifier_predictions.tsv
+wine_features_KNeighborsClassifier.results
+wine_features_KNeighborsClassifier.results.json
+wine_features_LogisticRegression.log
+wine_features_LogisticRegression.model
+wine_features_LogisticRegression_predictions.tsv
+wine_features_LogisticRegression.results
+wine_features_LogisticRegression.results.json
+wine_features_RandomForestClassifier.log
+wine_features_RandomForestClassifier.model
+wine_features_RandomForestClassifier_predictions.tsv
+wine_features_RandomForestClassifier.results
+wine_features_RandomForestClassifier.results.json
+wine.log
+wine_summary.tsv
+
+< output/wine_summary.tsv csvsql --query "SELECT learner_name, accuracy FROM s
+tdin ORDER BY accuracy DESC" | csvlook -I
+│ learner_name           │ accuracy  │
+├────────────────────────┼───────────┤
+│ RandomForestClassifier │ 0.9921875 │
+│ LogisticRegression     │ 0.990625  │
+│ KNeighborsClassifier   │ 0.9890625 │
+│ DecisionTreeClassifier │ 0.984375  │
+
+$ jq -r '.[] | "\(.learner_name):\n\(.result_table)\n"' output/*.json
+DecisionTreeClassifier:
++-------+-------+---------+-------------+----------+-------------+
+|       |   red |   white |   Precision |   Recall |   F-measure |
++=======+=======+=========+=============+==========+=============+
+|   red | [313] |       7 |       0.991 |    0.978 |       0.984 |
++-------+-------+---------+-------------+----------+-------------+
+| white |     3 |   [317] |       0.978 |    0.991 |       0.984 |
++-------+-------+---------+-------------+----------+-------------+
+(row = reference; column = predicted)
+ 
+KNeighborsClassifier:
++-------+-------+---------+-------------+----------+-------------+
+|       |   red |   white |   Precision |   Recall |   F-measure |
++=======+=======+=========+=============+==========+=============+
+|   red | [314] |       6 |       0.997 |    0.981 |       0.989 |
++-------+-------+---------+-------------+----------+-------------+
+| white |     1 |   [319] |       0.982 |    0.997 |       0.989 |
++-------+-------+---------+-------------+----------+-------------+
+(row = reference; column = predicted)
+ 
+LogisticRegression:
++-------+-------+---------+-------------+----------+-------------+
+|       |   red |   white |   Precision |   Recall |   F-measure |
++=======+=======+=========+=============+==========+=============+
+|   red | [315] |       5 |       0.997 |    0.984 |       0.991 |
++-------+-------+---------+-------------+----------+-------------+
+| white |     1 |   [319] |       0.985 |    0.997 |       0.991 |
++-------+-------+---------+-------------+----------+-------------+
+(row = reference; column = predicted)
+ 
+RandomForestClassifier:
++-------+-------+---------+-------------+----------+-------------+
+|       |   red |   white |   Precision |   Recall |   F-measure |
++=======+=======+=========+=============+==========+=============+
+|   red | [315] |       5 |       1.000 |    0.984 |       0.992 |
++-------+-------+---------+-------------+----------+-------------+
+| white |     0 |   [320] |       0.985 |    1.000 |       0.992 |
++-------+-------+---------+-------------+----------+-------------+
+(row = reference; column = predicted)
+
+```
+
+---
+**FIM**
+---
 
